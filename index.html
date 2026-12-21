@@ -69,6 +69,16 @@ footer{text-align:center;color:#8a98a8;padding:27px;font-size:11px}
 <div class="field"><label>پایه</label><select id="bookGrade"><option>اول</option><option>دوم</option><option>سوم</option><option>چهارم</option><option>پنجم</option><option>ششم</option></select></div>
 <div class="field"><label>درس</label><select id="bookSubject"><option>فارسی</option><option>نگارش فارسی</option><option>ریاضی</option><option>علوم تجربی</option><option>قرآن</option><option>هدیه‌های آسمان</option><option>مطالعات اجتماعی</option><option>هنر</option><option>تفکر و پژوهش</option><option>کار و فناوری</option></select></div>
 </div>
+<div class="sectionlabel">خواندن صفحات PDF کتاب</div>
+<div class="status" style="margin-bottom:12px">فایل PDF را از دستگاه انتخاب کن؛ فقط صفحه‌هایی که مشخص می‌کنی خوانده می‌شوند. فایل به GitHub یا سرور ارسال و ذخیره نمی‌شود.</div>
+<div class="grid">
+<div class="field"><label>انتخاب فایل PDF کتاب</label><input id="bookPdfFile" type="file" accept="application/pdf,.pdf"></div>
+<div class="field"><label>صفحه‌های موردنظر</label><input id="pdfPages" placeholder="مثلاً ۳ تا ۶، ۹، ۱۲"></div>
+<div class="field"><label> </label><button class="secondary" id="extractPdf" type="button">استخراج متن صفحه‌ها</button></div>
+</div>
+<div id="pdfStatus" class="note" role="status">هنوز فایلی انتخاب نشده است. برای جلوگیری از فشار به گوشی، در هر نوبت حداکثر ۲۰ صفحه استخراج می‌شود.</div>
+<div class="field wide" style="margin-top:12px"><label>متن استخراج‌شده از PDF (قابل ویرایش)</label><textarea id="pdfExtractedText" placeholder="متن صفحه‌های انتخابی پس از استخراج اینجا نمایش داده می‌شود..." style="min-height:150px"></textarea></div>
+<div class="actions"><button class="primary" id="sendPdfText" type="button">انتقال متن به تکلیف‌ساز</button><button class="secondary" id="clearPdfText" type="button">پاک‌کردن متن</button></div>
 <div class="actions"><button class="primary" id="findOfficialBook">راهنمای یافتن کتاب رسمی</button><button class="secondary" id="useBookInHomework">انتقال مشخصات به تکلیف‌ساز</button></div>
 <div id="bookHint" class="result" style="display:block"><b>راهنمای جست‌وجو</b><p style="margin:5px 0;font-size:13px">پایه، درس و سال را انتخاب کن. با زدن دکمه راهنما، پایگاه رسمی در صفحه‌ای جدا باز می‌شود. در آنجا سال تحصیلی، دوره ابتدایی و پایه را انتخاب و عنوان کتاب را جست‌وجو کن.</p></div>
 <div class="sectionlabel">ثبت منبع در فهرست شخصی</div>
@@ -84,6 +94,7 @@ footer{text-align:center;color:#8a98a8;padding:27px;font-size:11px}
 </section>
 <section id="about" class="panel hidden"><h2>راهنما و وضعیت پروژه</h2><div class="status">نسخه دوم رابط کاربری: تکلیف‌ساز با ورودی محتوای درس، چند سطح دشواری، انواع فعالیت و متن قابل ویرایش.</div><ul><li>بانک کتاب‌های رسمی و بارگذاری PDF هنوز اضافه نشده است.</li><li>اتصال هوش مصنوعی نیازمند سرویس سمت سرور و کلید امن است؛ کلید نباید در فایل‌های عمومی GitHub قرار گیرد.</li><li>آزمون آنلاین، حساب معلم، ذخیره امن نتایج و تصحیح هوشمند در مراحل بعدی ساخته می‌شوند.</li><li>در این نسخه اطلاعات دانش‌آموز در جایی ذخیره یا ارسال نمی‌شود.</li></ul></section>
 </main><footer>دبستان‌یار · پروژه آموزشی در حال توسعه</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 
 // بانک منابع محلی مرورگر؛ بدون ارسال اطلاعات به سرور
@@ -99,11 +110,58 @@ function renderSavedBooks(){
 $('findOfficialBook').onclick=()=>{const q=new URLSearchParams({title:val('bookSubject'),year:val('bookYear')});$('bookHint').innerHTML='<b>جست‌وجوی کتاب رسمی</b><p style="font-size:13px">در پایگاه رسمی، سال '+escapeHTML(val('bookYear'))+'، دوره ابتدایی، پایه '+escapeHTML(val('bookGrade'))+' و عنوان '+escapeHTML(val('bookSubject'))+' را انتخاب یا جست‌وجو کن.</p><a href="https://chap.sch.ir/" target="_blank" rel="noopener">رفتن به پایگاه رسمی کتاب‌های درسی</a>';window.open('https://chap.sch.ir/','_blank','noopener');};
 $('useBookInHomework').onclick=()=>{$('grade').value=val('bookGrade');$('year').value=val('bookYear');$('subject').value=val('bookSubject');$('book').value=val('bookSubject')+' پایه '+val('bookGrade');document.querySelector('[data-tab="homework"]').click();window.scrollTo({top:0,behavior:'smooth'});};
 $('saveBook').onclick=()=>{const title=val('customBookTitle').trim();if(!title){alert('عنوان کتاب یا منبع را وارد کن.');return;}const url=val('customBookUrl').trim();if(url&&!/^https?:\/\//i.test(url)){alert('پیوند باید با https:// یا http:// شروع شود.');return;}const a=readBooks();a.unshift({title,grade:val('bookGrade'),subject:val('bookSubject'),year:val('bookYear'),pages:val('customBookPages'),url,note:val('customBookNote')});localStorage.setItem(bookStoreKey,JSON.stringify(a));$('customBookTitle').value='';$('customBookPages').value='';$('customBookUrl').value='';$('customBookNote').value='';renderSavedBooks();alert('منبع در فهرست همین دستگاه ذخیره شد.');};
-renderSavedBooks();
-
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');['homework','exam','books','about'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.tab));}));
 const $=id=>document.getElementById(id), val=id=>$(id).value;
 renderSavedBooks();
+
+// استخراج سبک PDF در مرورگر؛ فایل هرگز بارگذاری یا ارسال نمی‌شود.
+function parsePdfPageList(raw,total){
+ const pages=new Set();
+ raw.split(/[،,؛;]/).map(x=>x.trim()).filter(Boolean).forEach(part=>{
+  const m=part.match(/^(\d+)\s*(?:تا|-|–)\s*(\d+)$/);
+  if(m){let a=Number(m[1]),b=Number(m[2]);if(a>b)[a,b]=[b,a];for(let p=a;p<=b&&p-a<20;p++)pages.add(p);}
+  else if(/^\d+$/.test(part))pages.add(Number(part));
+ });
+ const out=[...pages].sort((a,b)=>a-b);
+ if(!out.length)throw new Error('شماره صفحه‌ها را درست وارد کن؛ نمونه: ۳ تا ۶، ۹');
+ if(out.some(p=>p<1||p>total))throw new Error('شماره صفحه باید بین ۱ تا '+total+' باشد.');
+ if(out.length>20)throw new Error('در هر نوبت حداکثر ۲۰ صفحه قابل استخراج است. صفحه‌ها را در چند نوبت انتخاب کن.');
+ return out;
+}
+$('extractPdf').onclick=async()=>{
+ const file=$('bookPdfFile').files[0], status=$('pdfStatus'), out=$('pdfExtractedText');
+ if(!file){status.textContent='ابتدا فایل PDF را انتخاب کن.';return;}
+ if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf')){status.textContent='فقط فایل PDF پشتیبانی می‌شود.';return;}
+ if(file.size>35*1024*1024){status.textContent='حجم فایل بیشتر از ۳۵ مگابایت است. لطفاً نسخه کم‌حجم‌تر کتاب را انتخاب کن.';return;}
+ const btn=$('extractPdf');btn.disabled=true;btn.textContent='در حال استخراج...';status.textContent='در حال آماده‌سازی PDF در همین مرورگر...';
+ try{
+  if(!window.pdfjsLib)throw new Error('کتابخانه PDF بارگذاری نشده است. اتصال اینترنت را بررسی و صفحه را دوباره باز کن.');
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const data=await file.arrayBuffer();
+  const pdf=await pdfjsLib.getDocument({data}).promise;
+  const pages=parsePdfPageList(val('pdfPages'),pdf.numPages);
+  const chunks=[];
+  for(const p of pages){
+   status.textContent='در حال خواندن صفحه '+p+' از '+pdf.numPages+'...';
+   const page=await pdf.getPage(p), content=await page.getTextContent();
+   const text=content.items.map(item=>item.str||'').join(' ').replace(/\s+/g,' ').trim();
+   chunks.push('--- صفحه '+p+' ---\n'+(text||'[متن قابل استخراج نیست؛ احتمالاً صفحه تصویری است.]'));
+   page.cleanup();
+  }
+  out.value=chunks.join('\n\n').slice(0,40000);
+  status.textContent='استخراج '+pages.length+' صفحه انجام شد. اگر صفحه‌ای اسکن‌شده باشد ممکن است متن آن قابل استخراج نباشد؛ برای آن صفحه به OCR نیاز است.';
+  pdf.destroy();
+ }catch(e){status.textContent='استخراج انجام نشد: '+(e.message||'خطای ناشناخته');}
+ finally{btn.disabled=false;btn.textContent='استخراج متن صفحه‌ها';}
+};
+$('sendPdfText').onclick=()=>{
+ const extracted=val('pdfExtractedText').trim();
+ if(!extracted){alert('ابتدا متن PDF را استخراج یا وارد کن.');return;}
+ const lesson=$('lesson');lesson.value=(lesson.value.trim()?lesson.value.trim()+'\n\n':'')+extracted;
+ document.querySelector('[data-tab="homework"]').click();window.scrollTo({top:0,behavior:'smooth'});
+};
+$('clearPdfText').onclick=()=>{$('pdfExtractedText').value='';$('pdfStatus').textContent='متن استخراج‌شده پاک شد.';};
+
 const templates={
 'تمرین نوشتاری':(topic)=>[`با زبان خودت توضیح بده «${topic}» یعنی چه.`,`دو نمونه از «${topic}» بنویس و تفاوت آن‌ها را توضیح بده.`,`یک پرسش درباره «${topic}» طراحی کن و پاسخ آن را بنویس.`],
 'معما و بازی':(topic)=>[`برای مرور «${topic}» یک معما بساز که هم‌کلاسی‌ات بتواند حل کند.`,`بازی پرسش و پاسخ طراحی کن: سه پرسش کوتاه درباره «${topic}» بنویس.`],
