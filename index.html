@@ -46,7 +46,7 @@ footer{text-align:center;color:#8a98a8;padding:27px;font-size:11px}
 <div class="sectionlabel">نوع فعالیت‌های دلخواه</div><div class="checkrow"><label><input type="checkbox" class="kind" value="تمرین نوشتاری" checked> تمرین نوشتاری</label><label><input type="checkbox" class="kind" value="معما و بازی"> معما و بازی</label><label><input type="checkbox" class="kind" value="زندگی روزمره"> زندگی روزمره</label><label><input type="checkbox" class="kind" value="فعالیت عملی و آزمایش ساده"> عملی و آزمایش ساده</label><label><input type="checkbox" class="kind" value="هنری و خلاقانه"> هنری و خلاقانه</label><label><input type="checkbox" class="kind" value="پروژه کوچک"> پروژه کوچک</label></div>
 <div class="actions"><button class="primary" id="makeHomework">تولید پیش‌نویس تکلیف</button><button class="secondary" id="copyHomework">کپی متن</button><button class="secondary" onclick="window.print()">چاپ</button></div>
 <div class="result" id="homeworkResult"><b>پیش‌نویس قابل ویرایش</b><textarea id="homeworkText" spellcheck="false"></textarea></div>
-<p class="note">این مرحله از الگوهای آموزشی و اطلاعاتی که آموزگار وارد می‌کند، پیش‌نویس می‌سازد. هنوز هوش مصنوعی متصل نیست و محتوای واقعی کتاب را خودکار نمی‌خواند؛ برای دقت بیشتر، خلاصه درس یا نکته‌های صفحه را وارد کنید.</p>
+<p class="note">این نسخه از متن درس و الگوهای آموزشی برای تولید پیش‌نویس استفاده می‌کند؛ هنوز مدل هوش مصنوعی متصل نیست. برای خروجی دقیق‌تر، متن استخراج‌شده از PDF یا خلاصه درس را وارد کنید.</p>
 </section>
 <section id="exam" class="panel hidden"><h2>طراحی آزمون آنلاین</h2><div class="grid">
 <div class="field"><label>منبع آزمون</label><select id="source"><option>تکالیف ساخته‌شده امروز</option><option>صفحات انتخابی کتاب درسی</option><option>محتوای دلخواه آموزگار</option><option>آزمون ترکیبی</option></select></div>
@@ -59,7 +59,7 @@ footer{text-align:center;color:#8a98a8;padding:27px;font-size:11px}
 <div class="field"><label>نام و نام خانوادگی دانش‌آموز</label><input id="student" placeholder="نام دانش‌آموز"></div>
 <div class="field"><label>کلاس و تاریخ</label><input id="classdate" placeholder="مثلاً سوم الف - ۱۴۰۵/۰۹/۲۰"></div>
 <div class="field wide"><label>موضوع یا صفحات / توضیح محتوا</label><textarea id="examtopic" placeholder="موضوع آزمون یا شماره صفحات را بنویسید"></textarea></div>
-</div><div class="actions"><button class="primary" id="makeExam">ساخت نمونه آزمون</button></div><div class="result" id="examResult"></div><p class="note">اجرای آزمون برای دانش‌آموز، تصحیح خودکار، تصحیح تشریحی با هوش مصنوعی و پنل نتایج در مراحل بعدی به سرویس امن سمت سرور متصل خواهند شد.</p></section>
+</div><div class="actions"><button class="primary" id="makeExam">ساخت نمونه آزمون</button></div><div class="result" id="examResult"></div><p class="note">اجرای آزمون برای دانش‌آموز، این نسخه می‌تواند از متن واردشده سؤال‌های تمرینی بسازد و پاسخ‌های عینی را در همان صفحه تصحیح کند؛ پاسخ تشریحی و ذخیره نتایج هنوز به بررسی آموزگار و سرویس سمت سرور نیاز دارند.</p></section>
 <section id="books" class="panel hidden">
 <h2>بانک کتاب‌ها و منابع آموزشی</h2>
 <p style="color:#718096;font-size:13px;margin:-8px 0 18px">کتاب و منبع موردنیاز را بر اساس پایه و درس پیدا کن؛ سپس مشخصات منابعی را که استفاده می‌کنی در فهرست شخصی این مرورگر نگه دار.</p>
@@ -90,7 +90,7 @@ footer{text-align:center;color:#8a98a8;padding:27px;font-size:11px}
 </div>
 <div class="actions"><button class="primary" id="saveBook">ذخیره در فهرست این دستگاه</button></div>
 <div class="sectionlabel">منابع ثبت‌شده</div><div id="savedBooks" class="status">هنوز منبعی ثبت نشده است.</div>
-<p class="note">توجه: این فهرست فعلاً فقط در حافظه مرورگر همین دستگاه ذخیره می‌شود؛ با پاک‌کردن داده‌های مرورگر یا استفاده از دستگاه دیگر منتقل نمی‌شود. هنوز PDFها بارگذاری یا تحلیل خودکار نمی‌شوند.</p>
+<p class="note">توجه: این فهرست فعلاً فقط در حافظه مرورگر همین دستگاه ذخیره می‌شود؛ با پاک‌کردن داده‌های مرورگر یا استفاده از دستگاه دیگر منتقل نمی‌شود. استخراج متن PDF در مرورگر فراهم است؛ صفحه‌های اسکن‌شده به OCR نیاز دارند.</p>
 </section>
 <section id="about" class="panel hidden"><h2>راهنما و وضعیت پروژه</h2><div class="status">نسخه دوم رابط کاربری: تکلیف‌ساز با ورودی محتوای درس، چند سطح دشواری، انواع فعالیت و متن قابل ویرایش.</div><ul><li>بانک کتاب‌های رسمی و بارگذاری PDF هنوز اضافه نشده است.</li><li>اتصال هوش مصنوعی نیازمند سرویس سمت سرور و کلید امن است؛ کلید نباید در فایل‌های عمومی GitHub قرار گیرد.</li><li>آزمون آنلاین، حساب معلم، ذخیره امن نتایج و تصحیح هوشمند در مراحل بعدی ساخته می‌شوند.</li><li>در این نسخه اطلاعات دانش‌آموز در جایی ذخیره یا ارسال نمی‌شود.</li></ul></section>
 </main><footer>دبستان‌یار · پروژه آموزشی در حال توسعه</footer>
@@ -189,7 +189,7 @@ $('copyHomework').onclick=async()=>{if(!$('homeworkText').value){alert('ابتد
 function makeQuestions(src,n,type,opt){
  const sentences=cleanSentences(src),terms=keyTerms(src);if(!sentences.length||terms.length<2)return [];
  const qs=[];for(let i=0;i<n;i++){const sentence=sentences[i%sentences.length],answer=keyTerms(sentence).find(w=>terms.includes(w));if(!answer)continue;
- const wrong=terms.filter(w=>w!==answer&&!sentence.includes(w)).slice(i%Math.max(1,terms.length-1),i%Math.max(1,terms.length-1)+opt-1);
+ const wrong=terms.filter(w=>w!==answer).slice(i%Math.max(1,terms.length-1),i%Math.max(1,terms.length-1)+opt-1);
  while(wrong.length<opt-1){const w=terms.find(x=>x!==answer&&!wrong.includes(x));if(!w)break;wrong.push(w);}
  const choices=[answer,...wrong].sort((x,y)=>x.localeCompare(y,'fa')),correct=choices.indexOf(answer),kind=type==='ترکیبی'?['چندگزینه‌ای','صحیح / غلط','جای خالی','تشریحی'][i%4]:type;
  if(kind==='چندگزینه‌ای')qs.push({type:kind,text:'کدام واژه جای خالی را کامل می‌کند؟\\n'+sentence.replace(answer,'……'),choices,correct,answer,explain:'واژه در متن اصلی درس آمده است.'});
