@@ -15,6 +15,7 @@ export default {
     "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" }
   });
   const url = new URL(request.url);
+  if (request.method === "GET" && url.pathname === "/health") return json({ok:true,service:"DabestanYar AI",message:"سرویس آماده دریافت درخواست است."});
   if (request.method === "GET" && url.pathname === "/") return env.ASSETS.fetch(request);
   if (request.method !== "POST" || url.pathname !== "/api/generate") return json({error:"مسیر درخواست معتبر نیست."},404);
   if (!allowedOrigins.has(origin)) return json({error:"مبدأ درخواست مجاز نیست."},403);
