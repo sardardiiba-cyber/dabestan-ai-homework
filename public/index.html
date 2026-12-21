@@ -181,7 +181,7 @@ $('saveAIEndpoint')?.addEventListener('click',()=>{
  localStorage.setItem(aiEndpointKey,endpoint);$('aiStatus').textContent=endpoint?'نشانی سرویس ذخیره شد.':'نشانی سرویس پاک شد.';
 });
 async function callDabestanAI(action,payload){
- const endpoint=(localStorage.getItem(aiEndpointKey)||'').replace(/\/$/,'');
+ const endpoint=(localStorage.getItem(aiEndpointKey)||val('aiEndpoint')||location.origin).trim().replace(/\/$/,'');
  if(!endpoint) throw new Error('ابتدا نشانی Worker را وارد و ذخیره کن.');
  const response=await fetch(endpoint+'/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,payload})});
  let data={};try{data=await response.json();}catch(e){}
