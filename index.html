@@ -117,6 +117,7 @@ renderSavedBooks();
 
 // استخراج سبک PDF در مرورگر؛ فایل هرگز بارگذاری یا ارسال نمی‌شود.
 function parsePdfPageList(raw,total){
+ raw=String(raw).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
  const pages=new Set();
  raw.split(/[،,؛;]/).map(x=>x.trim()).filter(Boolean).forEach(part=>{
   const m=part.match(/^(\d+)\s*(?:تا|-|–)\s*(\d+)$/);
