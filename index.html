@@ -95,7 +95,9 @@ footer{text-align:center;color:#8a98a8;padding:27px;font-size:11px}
 <section id="about" class="panel hidden"><h2>راهنما و وضعیت پروژه</h2><div class="status">نسخه دوم رابط کاربری: تکلیف‌ساز با ورودی محتوای درس، چند سطح دشواری، انواع فعالیت و متن قابل ویرایش.</div><ul><li>بانک کتاب‌های رسمی و بارگذاری PDF هنوز اضافه نشده است.</li><li>اتصال هوش مصنوعی نیازمند سرویس سمت سرور و کلید امن است؛ کلید نباید در فایل‌های عمومی GitHub قرار گیرد.</li><li>آزمون آنلاین، حساب معلم، ذخیره امن نتایج و تصحیح هوشمند در مراحل بعدی ساخته می‌شوند.</li><li>در این نسخه اطلاعات دانش‌آموز در جایی ذخیره یا ارسال نمی‌شود.</li></ul></section>
 </main><footer>دبستان‌یار · پروژه آموزشی در حال توسعه</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
+const $=id=>document.getElementById(id), val=id=>$(id).value;
 
 // بانک منابع محلی مرورگر؛ بدون ارسال اطلاعات به سرور
 const bookStoreKey='dabestanyar_saved_sources_v1';
@@ -111,7 +113,6 @@ $('findOfficialBook').onclick=()=>{const q=new URLSearchParams({title:val('bookS
 $('useBookInHomework').onclick=()=>{$('grade').value=val('bookGrade');$('year').value=val('bookYear');$('subject').value=val('bookSubject');$('book').value=val('bookSubject')+' پایه '+val('bookGrade');document.querySelector('[data-tab="homework"]').click();window.scrollTo({top:0,behavior:'smooth'});};
 $('saveBook').onclick=()=>{const title=val('customBookTitle').trim();if(!title){alert('عنوان کتاب یا منبع را وارد کن.');return;}const url=val('customBookUrl').trim();if(url&&!/^https?:\/\//i.test(url)){alert('پیوند باید با https:// یا http:// شروع شود.');return;}const a=readBooks();a.unshift({title,grade:val('bookGrade'),subject:val('bookSubject'),year:val('bookYear'),pages:val('customBookPages'),url,note:val('customBookNote')});localStorage.setItem(bookStoreKey,JSON.stringify(a));$('customBookTitle').value='';$('customBookPages').value='';$('customBookUrl').value='';$('customBookNote').value='';renderSavedBooks();alert('منبع در فهرست همین دستگاه ذخیره شد.');};
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');['homework','exam','books','about'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.tab));}));
-const $=id=>document.getElementById(id), val=id=>$(id).value;
 renderSavedBooks();
 
 // استخراج سبک PDF در مرورگر؛ فایل هرگز بارگذاری یا ارسال نمی‌شود.
