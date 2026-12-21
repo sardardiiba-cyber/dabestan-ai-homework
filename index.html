@@ -44,7 +44,13 @@ footer{text-align:center;color:#8a98a8;padding:27px;font-size:11px}
 </div>
 <div class="sectionlabel">سطح‌های موردنیاز</div><div class="checkrow"><label><input type="checkbox" class="level" value="آسان / نیازمند تقویت" checked> آسان / نیازمند تقویت</label><label><input type="checkbox" class="level" value="متوسط / استاندارد" checked> متوسط / استاندارد</label><label><input type="checkbox" class="level" value="دشوار / پیشرفته"> دشوار / پیشرفته</label></div>
 <div class="sectionlabel">نوع فعالیت‌های دلخواه</div><div class="checkrow"><label><input type="checkbox" class="kind" value="تمرین نوشتاری" checked> تمرین نوشتاری</label><label><input type="checkbox" class="kind" value="معما و بازی"> معما و بازی</label><label><input type="checkbox" class="kind" value="زندگی روزمره"> زندگی روزمره</label><label><input type="checkbox" class="kind" value="فعالیت عملی و آزمایش ساده"> عملی و آزمایش ساده</label><label><input type="checkbox" class="kind" value="هنری و خلاقانه"> هنری و خلاقانه</label><label><input type="checkbox" class="kind" value="پروژه کوچک"> پروژه کوچک</label></div>
-<div class="actions"><button class="primary" id="makeHomework">تولید پیش‌نویس تکلیف</button><button class="secondary" id="copyHomework">کپی متن</button><button class="secondary" onclick="window.print()">چاپ</button></div>
+<div class="status" style="margin:14px 0">
+<b>اتصال موتور هوش مصنوعی (اختیاری)</b>
+<p style="font-size:12px;margin:4px 0 8px">پس از انتشار سرویس امن، نشانی Worker را اینجا وارد کن. این نشانی فقط در مرورگر همین دستگاه ذخیره می‌شود.</p>
+<div class="grid"><div class="field wide"><label>نشانی سرویس هوش مصنوعی</label><input id="aiEndpoint" type="url" placeholder="https://your-worker.your-subdomain.workers.dev"></div></div>
+<div class="actions"><button type="button" class="secondary" id="saveAIEndpoint">ذخیره نشانی</button><button type="button" class="secondary" id="testAIEndpoint">آزمایش اتصال</button><button type="button" class="primary" id="makeHomeworkAI">تولید تکلیف با هوش مصنوعی</button></div>
+<div id="aiStatus" class="note" aria-live="polite">هنوز سرویس هوش مصنوعی متصل نشده است؛ تولید معمولی همچنان قابل استفاده است.</div>
+</div><div class="actions"><button class="primary" id="makeHomework">تولید پیش‌نویس تکلیف</button><button class="secondary" id="copyHomework">کپی متن</button><button class="secondary" onclick="window.print()">چاپ</button></div>
 <div class="result" id="homeworkResult"><b>پیش‌نویس قابل ویرایش</b><textarea id="homeworkText" spellcheck="false"></textarea></div>
 <p class="note">این نسخه از متن درس و الگوهای آموزشی برای تولید پیش‌نویس استفاده می‌کند؛ هنوز مدل هوش مصنوعی متصل نیست. برای خروجی دقیق‌تر، متن استخراج‌شده از PDF یا خلاصه درس را وارد کنید.</p>
 </section>
@@ -163,6 +169,42 @@ $('sendPdfText').onclick=()=>{
  document.querySelector('[data-tab="homework"]').click();window.scrollTo({top:0,behavior:'smooth'});
 };
 $('clearPdfText').onclick=()=>{$('pdfExtractedText').value='';$('pdfStatus').textContent='متن استخراج‌شده پاک شد.';};
+
+
+// اتصال امن به موتور هوش مصنوعی؛ نشانی سرویس فقط در همین مرورگر ذخیره می‌شود.
+const aiEndpointKey='dabestanyar_ai_endpoint_v1';
+const savedAIEndpoint=localStorage.getItem(aiEndpointKey)||'';
+if($('aiEndpoint')) $('aiEndpoint').value=savedAIEndpoint;
+$('saveAIEndpoint')?.addEventListener('click',()=>{
+ const endpoint=val('aiEndpoint').trim().replace(/\/$/,'');
+ if(endpoint && !/^https:\/\/[a-z0-9.-]+(?::\d+)?$/i.test(endpoint)){alert('نشانی باید یک آدرس HTTPS معتبر و بدون مسیر اضافی باشد.');return;}
+ localStorage.setItem(aiEndpointKey,endpoint);$('aiStatus').textContent=endpoint?'نشانی سرویس ذخیره شد.':'نشانی سرویس پاک شد.';
+});
+async function callDabestanAI(action,payload){
+ const endpoint=(localStorage.getItem(aiEndpointKey)||'').replace(/\/$/,'');
+ if(!endpoint) throw new Error('ابتدا نشانی Worker را وارد و ذخیره کن.');
+ const response=await fetch(endpoint+'/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,payload})});
+ let data={};try{data=await response.json();}catch(e){}
+ if(!response.ok||!data.ok) throw new Error(data.error||('خطای ارتباط: '+response.status));
+ return data;
+}
+$('testAIEndpoint')?.addEventListener('click',async()=>{
+ const endpoint=(val('aiEndpoint')||'').trim().replace(/\/$/,'');
+ if(!endpoint){$('aiStatus').textContent='ابتدا نشانی Worker را وارد کن.';return;}
+ $('aiStatus').textContent='در حال آزمایش اتصال...';
+ try{const r=await fetch(endpoint+'/');const d=await r.json();if(!r.ok||!d.ok)throw new Error('پاسخ سرویس معتبر نیست.');$('aiStatus').textContent='اتصال برقرار است؛ سرویس آماده دریافت درخواست است.';}
+ catch(e){$('aiStatus').textContent='اتصال برقرار نشد: '+e.message;}
+});
+$('makeHomeworkAI')?.addEventListener('click',async()=>{
+ const levels=[...document.querySelectorAll('.level:checked')].map(x=>x.value),kinds=[...document.querySelectorAll('.kind:checked')].map(x=>x.value);
+ if(!levels.length||!kinds.length){alert('یک سطح و یک نوع فعالیت انتخاب کن.');return;}
+ const btn=$('makeHomeworkAI');btn.disabled=true;btn.textContent='هوش مصنوعی در حال طراحی...';$('aiStatus').textContent='در حال ارسال متن درس و تنظیمات برای تولید تکلیف...';
+ try{
+  const result=await callDabestanAI('homework',{grade:val('grade'),subject:val('subject'),year:val('year'),book:val('book'),pages:val('pages'),count:val('count'),duration:val('duration'),mode:val('mode'),parents:val('parents'),materials:val('materials'),format:val('format'),answers:val('answers'),lesson:val('lesson'),goal:val('goal'),levels:levels.join('، '),kinds:kinds.join('، ')});
+  $('homeworkText').value=result.text;$('homeworkResult').style.display='block';$('aiStatus').textContent='تکلیف با هوش مصنوعی تولید شد. پیش از ارائه، محتوای آموزشی را بازبینی کن.';
+ }catch(e){$('aiStatus').textContent='تولید هوشمند انجام نشد: '+e.message;}
+ finally{btn.disabled=false;btn.textContent='تولید تکلیف با هوش مصنوعی';}
+});
 
 const templates={
 'تمرین نوشتاری':(topic)=>[`با زبان خودت توضیح بده «${topic}» یعنی چه.`,`دو نمونه از «${topic}» بنویس و تفاوت آن‌ها را توضیح بده.`,`یک پرسش درباره «${topic}» طراحی کن و پاسخ آن را بنویس.`],
