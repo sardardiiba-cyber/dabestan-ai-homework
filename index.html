@@ -2,38 +2,49 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#102b46"><title>دبستان‌یار | دستیار هوشمند آموزگار</title>
+<meta name="theme-color" content="#102b46"><title>دبستان‌یار | دستیار آموزشی آموزگار</title>
 <style>
 :root{--navy:#102b46;--teal:#168b83;--gold:#e5b85c;--paper:#f4f7fa;--ink:#203247;--muted:#718096;--line:#e4eaf0}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;line-height:1.8}
-header{background:linear-gradient(120deg,#102b46,#174d62);color:white;padding:25px max(20px,calc((100% - 1120px)/2));}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;line-height:1.85}
+header{background:linear-gradient(120deg,#102b46,#174d62);color:white;padding:22px max(18px,calc((100% - 1120px)/2))}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:23px;font-weight:800}.brand span{color:var(--gold)}.tag{font-size:12px;color:#d9e7ef}
-main{max-width:1120px;margin:26px auto;padding:0 16px}.intro{margin-bottom:20px}.intro h1{font-size:24px;margin:0 0 5px}.intro p{color:var(--muted);margin:0}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tab{border:1px solid var(--line);background:white;color:var(--navy);padding:10px 18px;border-radius:12px;font:inherit;cursor:pointer}.tab.active{background:var(--teal);color:white;border-color:var(--teal)}
-.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 28px #19344a0a}.panel h2{font-size:19px;margin:0 0 16px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:13px;font-weight:700}.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid #d9e2eb;border-radius:10px;background:white;font:inherit;color:var(--ink);min-width:0}.field textarea{min-height:90px;resize:vertical}.wide{grid-column:1/-1}.checks{display:flex;gap:12px;flex-wrap:wrap}.checks label{font-weight:400;background:#f4f8fa;padding:7px 10px;border-radius:9px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.primary,.secondary{border:0;border-radius:10px;padding:11px 18px;font:inherit;cursor:pointer}.primary{background:var(--navy);color:white}.secondary{background:#e8f4f2;color:#116e68}.result{display:none;margin-top:18px;padding:16px;border:1px dashed #9bc9c2;background:#f4fbf9;border-radius:12px;white-space:pre-wrap}
-.note{font-size:12px;color:var(--muted);margin-top:16px}.hidden{display:none!important}.pill{display:inline-block;background:#fff3d8;color:#805d18;border-radius:30px;padding:3px 10px;font-size:11px}
-footer{text-align:center;color:#8a98a8;padding:26px;font-size:12px}
-@media(max-width:720px){.grid{grid-template-columns:1fr 1fr}.panel{padding:16px}.brand{font-size:19px}}
+main{max-width:1120px;margin:25px auto;padding:0 15px}.intro{margin-bottom:18px}.intro h1{font-size:24px;margin:0 0 4px}.intro p{color:var(--muted);margin:0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab{border:1px solid var(--line);background:white;color:var(--navy);padding:10px 17px;border-radius:12px;font:inherit;cursor:pointer}.tab.active{background:var(--teal);color:white;border-color:var(--teal)}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:0 8px 28px #19344a0a}.panel h2{font-size:19px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:13px;font-weight:700}.field input,.field select,.field textarea{width:100%;padding:10px 11px;border:1px solid #d9e2eb;border-radius:10px;background:white;font:inherit;color:var(--ink);min-width:0}.field textarea{min-height:90px;resize:vertical}.wide{grid-column:1/-1}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.primary,.secondary{border:0;border-radius:10px;padding:10px 17px;font:inherit;cursor:pointer}.primary{background:var(--navy);color:white}.secondary{background:#e8f4f2;color:#116e68}.result{display:none;margin-top:17px;padding:15px;border:1px solid #cfe5df;background:#f7fcfa;border-radius:12px}.result textarea{width:100%;min-height:260px;border:1px solid #d9e5e1;border-radius:9px;padding:12px;font:14px/2 Tahoma;background:white;color:var(--ink);white-space:pre-wrap}
+.note{font-size:12px;color:var(--muted);margin-top:13px}.hidden{display:none!important}.pill{display:inline-block;background:#fff3d8;color:#805d18;border-radius:30px;padding:2px 9px;font-size:11px}.checkrow{display:flex;gap:9px;flex-wrap:wrap}.checkrow label{font-size:13px;background:#f3f7f9;padding:7px 10px;border-radius:9px}.sectionlabel{font-size:14px;font-weight:800;margin:15px 0 7px}.status{background:#f1f7fa;border-right:3px solid var(--teal);padding:10px 12px;border-radius:8px;font-size:13px}
+footer{text-align:center;color:#8a98a8;padding:25px;font-size:12px}
+@media(max-width:720px){.grid{grid-template-columns:1fr 1fr}.panel{padding:15px}.brand{font-size:19px}}
 @media(max-width:440px){.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}
+@media print{header,.tabs,.actions,.note,footer{display:none!important}body{background:white}.panel{box-shadow:none;border:0}.result{display:block!important}}
 </style></head>
 <body>
 <header><div class="top"><div class="brand">دبستان<span>‌یار</span></div><div class="tag">دستیار آموزشی آموزگاران پایه اول تا ششم</div></div></header>
 <main><section class="intro"><h1>آموزش هدفمند، تکلیف خلاق، سنجش دقیق</h1><p>فضای کاری آموزگار برای طراحی فعالیت‌های آموزشی و آزمون‌های کلاسی</p></section>
 <div class="tabs"><button class="tab active" data-tab="homework">تکلیف‌ساز</button><button class="tab" data-tab="exam">آزمون‌ساز</button><button class="tab" data-tab="about">راهنما و وضعیت</button></div>
-<section id="homework" class="panel"><h2>طراحی تکلیف آموزشی <span class="pill">نسخه آغازین</span></h2>
+<section id="homework" class="panel"><h2>طراحی تکلیف آموزشی <span class="pill">مرحله دوم توسعه</span></h2>
 <div class="grid">
 <div class="field"><label>پایه تحصیلی</label><select id="grade"><option>اول</option><option>دوم</option><option>سوم</option><option>چهارم</option><option>پنجم</option><option>ششم</option></select></div>
-<div class="field"><label>درس</label><select id="subject"><option>فارسی</option><option>ریاضی</option><option>علوم</option><option>مطالعات اجتماعی</option><option>قرآن</option><option>هدیه‌های آسمان</option></select></div>
+<div class="field"><label>درس</label><select id="subject"><option>فارسی</option><option>ریاضی</option><option>علوم</option><option>مطالعات اجتماعی</option><option>قرآن</option><option>هدیه‌های آسمان</option><option>هنر</option></select></div>
 <div class="field"><label>سال تحصیلی</label><input id="year" value="۱۴۰۵-۱۴۰۶"></div>
-<div class="field"><label>شماره صفحه یا صفحات</label><input id="pages" placeholder="مثلاً ۱۲ تا ۱۵ یا ۱۲، ۱۸"></div>
-<div class="field"><label>تعداد فعالیت</label><input id="count" type="number" min="1" max="30" value="5"></div>
+<div class="field"><label>نام کتاب / عنوان فصل</label><input id="book" placeholder="مثلاً ریاضی، فصل اندازه‌گیری"></div>
+<div class="field"><label>صفحه یا صفحات</label><input id="pages" placeholder="مثلاً ۱۲ تا ۱۵ یا ۱۲، ۱۸"></div>
+<div class="field"><label>تعداد فعالیت</label><input id="count" type="number" min="1" max="20" value="5"></div>
 <div class="field"><label>زمان پیشنهادی (دقیقه)</label><input id="duration" type="number" min="5" value="30"></div>
-<div class="field"><label>سطح دشواری</label><select id="level"><option>ترکیبی</option><option>آسان / نیازمند تقویت</option><option>متوسط / استاندارد</option><option>دشوار / پیشرفته</option></select></div>
 <div class="field"><label>شیوه انجام</label><select id="mode"><option>ترکیبی</option><option>کتبی</option><option>شفاهی</option><option>عملی و دست‌ورزی</option><option>گروهی</option></select></div>
-<div class="field"><label>پاسخ‌نامه</label><select id="answers"><option>همراه پاسخ‌نامه برای آموزگار</option><option>بدون پاسخ‌نامه</option></select></div>
-<div class="field wide"><label>توضیحات یا هدف آموزشی ویژه</label><textarea id="goal" placeholder="مثلاً تمرین جمع و تفریق با مثال‌های زندگی روزمره"></textarea></div>
-</div><div class="actions"><button class="primary" id="makeHomework">ساخت پیش‌نویس تکلیف</button><button class="secondary" onclick="window.print()">چاپ صفحه</button></div><div class="result" id="homeworkResult"></div><p class="note">این نسخه، پیش‌نویس نمونه و قابل ویرایش می‌سازد؛ برای تولید هوشمند مبتنی بر متن واقعی کتاب، اتصال امن به موتور هوش مصنوعی و بانک کتاب در مرحله بعد اضافه می‌شود.</p></section>
+<div class="field"><label>نیاز به کمک والدین</label><select id="parents"><option>ترجیحاً بدون کمک والدین</option><option>با کمک محدود والدین</option><option>با همراهی والدین</option></select></div>
+<div class="field"><label>وسایل در دسترس</label><input id="materials" placeholder="مداد، کاغذ، لیوان، دانه‌ها..."></div>
+<div class="field"><label>خروجی موردنظر</label><select id="format"><option>دفتر مشق</option><option>قابل چاپ</option><option>ارسال در پیام‌رسان</option><option>فعالیت عملی در خانه</option></select></div>
+<div class="field"><label>پاسخ‌نامه</label><select id="answers"><option>همراه راهنمای پاسخ برای آموزگار</option><option>بدون پاسخ‌نامه</option></select></div>
+<div class="field wide"><label>محتوای درس، نکته‌ها یا متن کوتاهی از صفحه‌های کتاب (برای مرتبط‌شدن فعالیت‌ها)</label><textarea id="lesson" placeholder="مثلاً دانش‌آموز در این درس با جمع دو عدد دورقمی بدون انتقال آشنا می‌شود. چند نمونه یا نکته مهم را بنویسید..."></textarea></div>
+<div class="field wide"><label>هدف یا توضیح ویژه آموزگار</label><textarea id="goal" placeholder="مثلاً تمرین جمع و تفریق با مثال‌های زندگی روزمره"></textarea></div>
+</div>
+<div class="sectionlabel">سطح‌های موردنیاز</div><div class="checkrow"><label><input type="checkbox" class="level" value="آسان / نیازمند تقویت" checked> آسان / نیازمند تقویت</label><label><input type="checkbox" class="level" value="متوسط / استاندارد" checked> متوسط / استاندارد</label><label><input type="checkbox" class="level" value="دشوار / پیشرفته"> دشوار / پیشرفته</label></div>
+<div class="sectionlabel">نوع فعالیت‌های دلخواه</div><div class="checkrow"><label><input type="checkbox" class="kind" value="تمرین نوشتاری" checked> تمرین نوشتاری</label><label><input type="checkbox" class="kind" value="معما و بازی"> معما و بازی</label><label><input type="checkbox" class="kind" value="زندگی روزمره"> زندگی روزمره</label><label><input type="checkbox" class="kind" value="فعالیت عملی و آزمایش ساده"> عملی و آزمایش ساده</label><label><input type="checkbox" class="kind" value="هنری و خلاقانه"> هنری و خلاقانه</label><label><input type="checkbox" class="kind" value="پروژه کوچک"> پروژه کوچک</label></div>
+<div class="actions"><button class="primary" id="makeHomework">تولید پیش‌نویس تکلیف</button><button class="secondary" id="copyHomework">کپی متن</button><button class="secondary" onclick="window.print()">چاپ</button></div>
+<div class="result" id="homeworkResult"><b>پیش‌نویس قابل ویرایش</b><textarea id="homeworkText" spellcheck="false"></textarea></div>
+<p class="note">این مرحله از الگوهای آموزشی و اطلاعاتی که آموزگار وارد می‌کند، پیش‌نویس می‌سازد. هنوز هوش مصنوعی متصل نیست و محتوای واقعی کتاب را خودکار نمی‌خواند؛ برای دقت بیشتر، خلاصه درس یا نکته‌های صفحه را وارد کنید.</p>
+</section>
 <section id="exam" class="panel hidden"><h2>طراحی آزمون آنلاین</h2><div class="grid">
 <div class="field"><label>منبع آزمون</label><select id="source"><option>تکالیف ساخته‌شده امروز</option><option>صفحات انتخابی کتاب درسی</option><option>محتوای دلخواه آموزگار</option><option>آزمون ترکیبی</option></select></div>
 <div class="field"><label>پایه</label><select id="egrade"><option>اول</option><option>دوم</option><option>سوم</option><option>چهارم</option><option>پنجم</option><option>ششم</option></select></div>
@@ -46,11 +57,35 @@ footer{text-align:center;color:#8a98a8;padding:26px;font-size:12px}
 <div class="field"><label>کلاس و تاریخ</label><input id="classdate" placeholder="مثلاً سوم الف - ۱۴۰۵/۰۹/۲۰"></div>
 <div class="field wide"><label>موضوع یا صفحات / توضیح محتوا</label><textarea id="examtopic" placeholder="موضوع آزمون یا شماره صفحات را بنویسید"></textarea></div>
 </div><div class="actions"><button class="primary" id="makeExam">ساخت نمونه آزمون</button></div><div class="result" id="examResult"></div><p class="note">اجرای آزمون برای دانش‌آموز، تصحیح خودکار، تصحیح تشریحی با هوش مصنوعی و پنل نتایج در مراحل بعدی به سرویس امن سمت سرور متصل خواهند شد.</p></section>
-<section id="about" class="panel hidden"><h2>درباره دبستان‌یار</h2><p>هدف این پروژه ساخت یک ابزار فارسی و راست‌چین برای آموزگاران پایه اول تا ششم ابتدایی است.</p><ul><li>طراحی تکالیف چندسطحی و خلاق</li><li>بانک کتاب‌ها و منابع آموزشی قابل به‌روزرسانی</li><li>آزمون‌ساز آنلاین با کلید و بارم‌بندی</li><li>گزارش عملکرد دانش‌آموزان با رعایت حریم خصوصی</li><li>خروجی چاپی و توسعه‌پذیری برای موبایل و رایانه</li></ul><p><b>وضعیت فعلی:</b> پوسته اولیه و فرم‌های پایه آماده‌سازی شده‌اند. هنوز به هوش مصنوعی، پایگاه داده یا انتشار عمومی متصل نیست.</p></section>
-</main><footer>دبستان‌یار · پروژه متن‌باز آموزشی · نسخه آغازین</footer>
+<section id="about" class="panel hidden"><h2>راهنما و وضعیت پروژه</h2><div class="status">نسخه دوم رابط کاربری: تکلیف‌ساز با ورودی محتوای درس، چند سطح دشواری، انواع فعالیت و متن قابل ویرایش.</div><ul><li>بانک کتاب‌های رسمی و بارگذاری PDF هنوز اضافه نشده است.</li><li>اتصال هوش مصنوعی نیازمند سرویس سمت سرور و کلید امن است؛ کلید نباید در فایل‌های عمومی GitHub قرار گیرد.</li><li>آزمون آنلاین، حساب معلم، ذخیره امن نتایج و تصحیح هوشمند در مراحل بعدی ساخته می‌شوند.</li><li>در این نسخه اطلاعات دانش‌آموز در جایی ذخیره یا ارسال نمی‌شود.</li></ul></section>
+</main><footer>دبستان‌یار · پروژه آموزشی در حال توسعه</footer>
 <script>
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');['homework','exam','about'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.tab));}));
-const $=id=>document.getElementById(id);
-$('makeHomework').onclick=()=>{let n=Math.max(1,Math.min(30,Number($('count').value)||5));let lines=[`پیش‌نویس تکلیف پایه ${$('grade').value} - درس ${$('subject').value}`,`سال تحصیلی: ${$('year').value} | صفحات: ${$('pages').value||'تعیین نشده'}`,`سطح: ${$('level').value} | شیوه: ${$('mode').value} | زمان: ${$('duration').value} دقیقه`,'',...Array.from({length:n},(_,i)=>`${i+1}. یک فعالیت آموزشی مرتبط با مبحث انتخاب‌شده طراحی و پاسخ خود را در دفتر یا به شکل فعالیت عملی ارائه کن.`),'',`هدف یا توضیح آموزگار: ${$('goal').value||'—'}`,$('answers').value];let r=$('homeworkResult');r.textContent=lines.join('\n');r.style.display='block';};
-$('makeExam').onclick=()=>{let n=Math.max(1,Math.min(40,Number($('qcount').value)||5));let text=[`نمونه آزمون پایه ${$('egrade').value}`,`منبع: ${$('source').value} | نوع: ${$('qtype').value} | دشواری: ${$('elevel').value}`,`دانش‌آموز: ${$('student').value||'................'} | کلاس/تاریخ: ${$('classdate').value||'................'}`,`زمان: ${$('etime').value?$('etime').value+' دقیقه':'بدون محدودیت'}`,`موضوع: ${$('examtopic').value||'تعیین نشده'}`,''];for(let i=1;i<=n;i++)text.push(`${i}. پرسش شماره ${i}: پاسخ مناسب را درباره موضوع انتخاب‌شده بنویسید.\n   پاسخ: ................................................`);text.push('','کلید پاسخ و بارم‌بندی باید پس از تعیین محتوای واقعی سؤال‌ها توسط آموزگار تکمیل شود.');let r=$('examResult');r.textContent=text.join('\n');r.style.display='block';};
+const $=id=>document.getElementById(id), val=id=>$(id).value;
+const templates={
+'تمرین نوشتاری':(topic)=>[`با زبان خودت توضیح بده «${topic}» یعنی چه.`,`دو نمونه از «${topic}» بنویس و تفاوت آن‌ها را توضیح بده.`,`یک پرسش درباره «${topic}» طراحی کن و پاسخ آن را بنویس.`],
+'معما و بازی':(topic)=>[`برای مرور «${topic}» یک معما بساز که هم‌کلاسی‌ات بتواند حل کند.`,`بازی پرسش و پاسخ طراحی کن: سه پرسش کوتاه درباره «${topic}» بنویس.`],
+'زندگی روزمره':(topic)=>[`یک نمونه از کاربرد «${topic}» در خانه یا محله پیدا کن و شرح بده.`,`یک مسئله از زندگی روزمره بساز که برای حل آن به «${topic}» نیاز باشد.`],
+'فعالیت عملی و آزمایش ساده':(topic)=>[`با وسایل ساده و بی‌خطر، یک فعالیت کوتاه برای مشاهده یا تمرین «${topic}» انجام بده و نتیجه را ثبت کن.`,`مراحل انجام یک آزمایش یا مشاهده مرتبط با «${topic}» را در سه گام بنویس. فقط از وسایل بی‌خطر استفاده کن.`],
+'هنری و خلاقانه':(topic)=>[`یک نقاشی، پوستر یا کاردستی ساده درباره «${topic}» بساز و دو جمله درباره آن بنویس.`,`برای «${topic}» یک داستان کوتاه یا تصویر توضیح‌دار آماده کن.`],
+'پروژه کوچک':(topic)=>[`یک پروژه کوچک درباره «${topic}» انجام بده: پرسش، روش کار و نتیجه را ثبت کن.`,`درباره «${topic}» سه نکته یاد بگیر و آن‌ها را در یک برگه آموزشی مرتب کن.`]
+};
+$('makeHomework').onclick=()=>{
+ const levels=[...document.querySelectorAll('.level:checked')].map(x=>x.value), kinds=[...document.querySelectorAll('.kind:checked')].map(x=>x.value);
+ if(!levels.length||!kinds.length){alert('لطفاً دست‌کم یک سطح و یک نوع فعالیت انتخاب کن.');return;}
+ const topic=val('lesson').trim()||val('book').trim()||val('subject');
+ const count=Math.max(1,Math.min(20,Number(val('count'))||5)), grade=val('grade'), subject=val('subject');
+ const lines=[`پیش‌نویس تکلیف پایه ${grade} - درس ${subject}`,`سال تحصیلی: ${val('year')} | کتاب/فصل: ${val('book')||'ثبت نشده'} | صفحه‌ها: ${val('pages')||'ثبت نشده'}`,`موضوع مبنا: ${topic}`,`زمان: ${val('duration')} دقیقه | شیوه: ${val('mode')} | کمک والدین: ${val('parents')}`,`وسایل: ${val('materials')||'وسایل معمول و در دسترس'} | قالب: ${val('format')}`,`هدف آموزگار: ${val('goal')||'مرور و تثبیت یادگیری'}`,''];
+ let idx=0;
+ levels.forEach(level=>{lines.push('◆ سطح '+level);let templatesForLevel=level.startsWith('آسان')?[`با کمک مثال یا تصویر، مفهوم «${topic}» را توضیح بده.`,`دو نمونه ساده از «${topic}» پیدا کن یا بساز.`]:level.startsWith('متوسط')?[`یک تمرین تازه درباره «${topic}» طراحی و حل کن.`,`پاسخ خود را درباره «${topic}» با یک دلیل یا مثال توضیح بده.`]:[`یک مسئله چندمرحله‌ای یا چالش درباره «${topic}» طراحی و راه‌حل آن را توضیح بده.`,`ارتباط «${topic}» را با یک موضوع دیگر پیدا کن و با مثال شرح بده.`];
+  for(let i=0;i<count;i++){const kind=kinds[(idx+i)%kinds.length], pool=templates[kind]||[];const prompt=pool.length?pool[i%pool.length]:templatesForLevel[i%templatesForLevel.length];lines.push(`${i+1}. [${kind}] ${level.startsWith('آسان')?templatesForLevel[i%templatesForLevel.length]:prompt}`);}
+  idx+=count;lines.push('');
+ });
+ if(val('answers').includes('همراه'))lines.push('راهنمای آموزگار: پاسخ‌ها باید با محتوای تدریس‌شده و متن کتاب تطبیق داده شوند. برای هر فعالیت، معیار پیشنهادی: درستی پاسخ، توضیح یا استدلال، و کامل‌بودن انجام کار.');
+ else lines.push('پاسخ‌نامه: درخواست نشده است.');
+ lines.push('یادآوری: این متن پیش‌نویس الگومحور است؛ آموزگار پیش از ارائه به دانش‌آموز آن را با درس و صفحه‌های واقعی تطبیق دهد.');
+ $('homeworkText').value=lines.join('\n');$('homeworkResult').style.display='block';
+};
+$('copyHomework').onclick=async()=>{if(!$('homeworkText').value){alert('ابتدا پیش‌نویس را تولید کن.');return;}try{await navigator.clipboard.writeText($('homeworkText').value);alert('متن تکلیف کپی شد.');}catch(e){$('homeworkText').select();document.execCommand('copy');alert('متن انتخاب و کپی شد.');}};
+$('makeExam').onclick=()=>{let n=Math.max(1,Math.min(40,Number(val('qcount'))||5));let text=[`نمونه آزمون پایه ${val('egrade')}`,`منبع: ${val('source')} | نوع: ${val('qtype')} | دشواری: ${val('elevel')}`,`دانش‌آموز: ${val('student')||'................'} | کلاس/تاریخ: ${val('classdate')||'................'}`,`زمان: ${val('etime')?val('etime')+' دقیقه':'بدون محدودیت'}`,`موضوع: ${val('examtopic')||'تعیین نشده'}`,''];for(let i=1;i<=n;i++)text.push(`${i}. پرسش شماره ${i}: پرسشی متناسب با محتوای انتخاب‌شده توسط آموزگار وارد شود.\n   پاسخ: ................................................`);text.push('','کلید پاسخ و بارم‌بندی باید پس از تعیین محتوای واقعی سؤال‌ها تکمیل شود.');let r=$('examResult');r.textContent=text.join('\n');r.style.display='block';};
 </script></body></html>
