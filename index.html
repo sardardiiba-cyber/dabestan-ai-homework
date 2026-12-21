@@ -17,7 +17,7 @@ main{max-width:1160px;margin:30px auto;padding:0 18px}.intro{background:linear-g
 .note{font-size:11px;color:#7a8a9b;margin-top:16px;background:#f6f8fb;border-radius:10px;padding:10px 12px}.hidden{display:none!important}.pill{display:inline-block;background:#fff3d8;color:#805d18;border-radius:30px;padding:3px 10px;font-size:10px;font-weight:700}.checkrow{display:flex;gap:8px;flex-wrap:wrap}.checkrow label{font-size:12px;background:#f4f7fa;border:1px solid #e7edf3;padding:8px 11px;border-radius:10px;color:#4b5e72}.checkrow input{accent-color:var(--teal)}.sectionlabel{font-size:13px;font-weight:900;margin:19px 0 9px;color:#29445f}.status{background:#eff8f6;border-right:3px solid var(--teal);padding:12px 14px;border-radius:9px;font-size:13px}
 footer{text-align:center;color:#8a98a8;padding:27px;font-size:11px}
 @media(max-width:760px){main{margin:20px auto;padding:0 12px}.grid{grid-template-columns:1fr 1fr}.panel{padding:18px}.stats{gap:8px}.stat{padding:10px}.staticon{width:33px;height:33px}.intro{padding:21px}.brand{font-size:21px}}
-@media(max-width:480px){.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.tag{font-size:11px}.tabs{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}.tab{padding:9px 5px;font-size:11px}.stats{grid-template-columns:1fr}.stat{padding:9px 12px}.intro:after{left:10px;font-size:75px}.actions>*{flex:1}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.tag{font-size:11px}.tabs{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}.tab{padding:9px 5px;font-size:11px}.stats{grid-template-columns:1fr}.stat{padding:9px 12px}.intro:after{left:10px;font-size:75px}.actions>*{flex:1}}
 @media print{header,.tabs,.stats,.actions,.note,footer{display:none!important}body{background:white}.panel{box-shadow:none;border:0}.result{display:block!important}}
 </style></head>
 <body>
@@ -101,7 +101,7 @@ $('useBookInHomework').onclick=()=>{$('grade').value=val('bookGrade');$('year').
 $('saveBook').onclick=()=>{const title=val('customBookTitle').trim();if(!title){alert('عنوان کتاب یا منبع را وارد کن.');return;}const url=val('customBookUrl').trim();if(url&&!/^https?:\/\//i.test(url)){alert('پیوند باید با https:// یا http:// شروع شود.');return;}const a=readBooks();a.unshift({title,grade:val('bookGrade'),subject:val('bookSubject'),year:val('bookYear'),pages:val('customBookPages'),url,note:val('customBookNote')});localStorage.setItem(bookStoreKey,JSON.stringify(a));$('customBookTitle').value='';$('customBookPages').value='';$('customBookUrl').value='';$('customBookNote').value='';renderSavedBooks();alert('منبع در فهرست همین دستگاه ذخیره شد.');};
 renderSavedBooks();
 
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');['homework','exam','about'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.tab));}));
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');['homework','exam','books','about'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.tab));}));
 const $=id=>document.getElementById(id), val=id=>$(id).value;
 renderSavedBooks();
 const templates={
