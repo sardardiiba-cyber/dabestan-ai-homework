@@ -40,7 +40,7 @@ https://sardardiiba-cyber.github.io/dabestan-ai-homework/
 ## اتصال موتور هوش مصنوعی با Cloudflare
 - کد واسط امن در `worker/index.js` قرار دارد و مدل از طریق AI binding اجرا می‌شود.
 - فایل `wrangler.toml` اتصال Workers AI را تعریف می‌کند.
-- برای انتشار، در Cloudflare یک Worker از مخزن GitHub متصل و فایل پیکربندی `wrangler.toml` را به عنوان تنظیمات پروژه انتخاب کنید؛ سپس Worker را Deploy کنید.
+- برای انتشار: در Cloudflare به Workers & Pages بروید، Create application را بزنید، GitHub را انتخاب و مخزن `sardardiiba-cyber/dabestan-ai-homework` را متصل کنید. شاخه `main` و پوشه ریشه مخزن را انتخاب کنید. نام Worker باید دقیقاً `dabestanyar-ai` باشد. دستور Deploy را `npm run deploy` بگذارید و Save and Deploy را بزنید.
 - پس از انتشار، نشانی Worker را در بخش «اتصال موتور هوش مصنوعی» داخل سایت وارد و ذخیره کنید.
 - مدل پیش‌فرض `@cf/meta/llama-3.1-8b-instruct` است و در صورت تغییر فهرست مدل‌های Cloudflare ممکن است نیاز به جایگزینی داشته باشد.
 - کلید API در مخزن قرار نمی‌گیرد؛ مدل با AI binding اجرا می‌شود. سهمیه رایگان محدود است و استفاده نامحدود تضمین نمی‌شود.
