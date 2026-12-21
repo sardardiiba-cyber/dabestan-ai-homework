@@ -24,7 +24,7 @@ footer{text-align:center;color:#8a98a8;padding:27px;font-size:11px}
 <header><div class="top"><div class="brand">دبستان<span>‌یار</span></div><div class="tag">✦ دستیار هوشمند آموزگار · پایه اول تا ششم</div></div></header>
 <main><section class="intro"><div class="welcome">به فضای کاری دبستان‌یار خوش آمدید</div><h1>یادگیری عمیق‌تر، با طراحی آموزشی هوشمند</h1><p>تکلیف‌های هدفمند بسازید، آزمون طراحی کنید و مسیر یادگیری دانش‌آموزان را بهتر دنبال کنید.</p></section>
 <div class="stats"><div class="stat"><div class="staticon">✎</div><div><b>تکلیف‌ساز آموزشی</b><small>فعالیت متناسب با پایه و درس</small></div></div><div class="stat"><div class="staticon">✓</div><div><b>آزمون‌ساز کلاسی</b><small>طراحی پرسش و سنجش یادگیری</small></div></div><div class="stat"><div class="staticon">▤</div><div><b>ویژه آموزگاران ابتدایی</b><small>پایه‌های اول تا ششم</small></div></div></div>
-<div class="tabs"><button class="tab active" data-tab="homework">تکلیف‌ساز</button><button class="tab" data-tab="exam">آزمون‌ساز</button><button class="tab" data-tab="about">راهنما و وضعیت</button></div>
+<div class="tabs"><button class="tab active" data-tab="homework">تکلیف‌ساز</button><button class="tab" data-tab="exam">آزمون‌ساز</button><button class="tab" data-tab="books">بانک کتاب‌ها</button><button class="tab" data-tab="about">راهنما و وضعیت</button></div>
 <section id="homework" class="panel"><h2>طراحی تکلیف آموزشی <span class="pill">مرحله دوم توسعه</span></h2>
 <div class="grid">
 <div class="field"><label>پایه تحصیلی</label><select id="grade"><option>اول</option><option>دوم</option><option>سوم</option><option>چهارم</option><option>پنجم</option><option>ششم</option></select></div>
@@ -60,9 +60,47 @@ footer{text-align:center;color:#8a98a8;padding:27px;font-size:11px}
 <div class="field"><label>کلاس و تاریخ</label><input id="classdate" placeholder="مثلاً سوم الف - ۱۴۰۵/۰۹/۲۰"></div>
 <div class="field wide"><label>موضوع یا صفحات / توضیح محتوا</label><textarea id="examtopic" placeholder="موضوع آزمون یا شماره صفحات را بنویسید"></textarea></div>
 </div><div class="actions"><button class="primary" id="makeExam">ساخت نمونه آزمون</button></div><div class="result" id="examResult"></div><p class="note">اجرای آزمون برای دانش‌آموز، تصحیح خودکار، تصحیح تشریحی با هوش مصنوعی و پنل نتایج در مراحل بعدی به سرویس امن سمت سرور متصل خواهند شد.</p></section>
+<section id="books" class="panel hidden">
+<h2>بانک کتاب‌ها و منابع آموزشی</h2>
+<p style="color:#718096;font-size:13px;margin:-8px 0 18px">کتاب و منبع موردنیاز را بر اساس پایه و درس پیدا کن؛ سپس مشخصات منابعی را که استفاده می‌کنی در فهرست شخصی این مرورگر نگه دار.</p>
+<div class="status" style="margin-bottom:16px">منبع رسمی دریافت کتاب‌های درسی: <a href="https://chap.sch.ir/" target="_blank" rel="noopener">پایگاه کتاب‌های درسی آموزش‌وپرورش (chap.sch.ir)</a>. فایل کتاب‌ها در این مرحله داخل سایت کپی یا بازنشر نمی‌شوند.</div>
+<div class="grid">
+<div class="field"><label>سال تحصیلی</label><select id="bookYear"><option>۱۴۰۵-۱۴۰۶</option><option>۱۴۰۴-۱۴۰۵</option><option>۱۴۰۳-۱۴۰۴</option></select></div>
+<div class="field"><label>پایه</label><select id="bookGrade"><option>اول</option><option>دوم</option><option>سوم</option><option>چهارم</option><option>پنجم</option><option>ششم</option></select></div>
+<div class="field"><label>درس</label><select id="bookSubject"><option>فارسی</option><option>نگارش فارسی</option><option>ریاضی</option><option>علوم تجربی</option><option>قرآن</option><option>هدیه‌های آسمان</option><option>مطالعات اجتماعی</option><option>هنر</option><option>تفکر و پژوهش</option><option>کار و فناوری</option></select></div>
+</div>
+<div class="actions"><button class="primary" id="findOfficialBook">راهنمای یافتن کتاب رسمی</button><button class="secondary" id="useBookInHomework">انتقال مشخصات به تکلیف‌ساز</button></div>
+<div id="bookHint" class="result" style="display:block"><b>راهنمای جست‌وجو</b><p style="margin:5px 0;font-size:13px">پایه، درس و سال را انتخاب کن. با زدن دکمه راهنما، پایگاه رسمی در صفحه‌ای جدا باز می‌شود. در آنجا سال تحصیلی، دوره ابتدایی و پایه را انتخاب و عنوان کتاب را جست‌وجو کن.</p></div>
+<div class="sectionlabel">ثبت منبع در فهرست شخصی</div>
+<div class="grid">
+<div class="field"><label>عنوان کتاب یا منبع</label><input id="customBookTitle" placeholder="مثلاً ریاضی پایه چهارم"></div>
+<div class="field"><label>شماره صفحه یا صفحات</label><input id="customBookPages" placeholder="مثلاً ۲۰ تا ۲۵"></div>
+<div class="field"><label>پیوند منبع (اختیاری)</label><input id="customBookUrl" type="url" placeholder="https://..."></div>
+<div class="field wide"><label>یادداشت آموزگار (اختیاری)</label><textarea id="customBookNote" placeholder="موضوع درس، فصل، هدف آموزشی یا توضیح کوتاه"></textarea></div>
+</div>
+<div class="actions"><button class="primary" id="saveBook">ذخیره در فهرست این دستگاه</button></div>
+<div class="sectionlabel">منابع ثبت‌شده</div><div id="savedBooks" class="status">هنوز منبعی ثبت نشده است.</div>
+<p class="note">توجه: این فهرست فعلاً فقط در حافظه مرورگر همین دستگاه ذخیره می‌شود؛ با پاک‌کردن داده‌های مرورگر یا استفاده از دستگاه دیگر منتقل نمی‌شود. هنوز PDFها بارگذاری یا تحلیل خودکار نمی‌شوند.</p>
+</section>
 <section id="about" class="panel hidden"><h2>راهنما و وضعیت پروژه</h2><div class="status">نسخه دوم رابط کاربری: تکلیف‌ساز با ورودی محتوای درس، چند سطح دشواری، انواع فعالیت و متن قابل ویرایش.</div><ul><li>بانک کتاب‌های رسمی و بارگذاری PDF هنوز اضافه نشده است.</li><li>اتصال هوش مصنوعی نیازمند سرویس سمت سرور و کلید امن است؛ کلید نباید در فایل‌های عمومی GitHub قرار گیرد.</li><li>آزمون آنلاین، حساب معلم، ذخیره امن نتایج و تصحیح هوشمند در مراحل بعدی ساخته می‌شوند.</li><li>در این نسخه اطلاعات دانش‌آموز در جایی ذخیره یا ارسال نمی‌شود.</li></ul></section>
 </main><footer>دبستان‌یار · پروژه آموزشی در حال توسعه</footer>
 <script>
+
+// بانک منابع محلی مرورگر؛ بدون ارسال اطلاعات به سرور
+const bookStoreKey='dabestanyar_saved_sources_v1';
+const readBooks=()=>{try{return JSON.parse(localStorage.getItem(bookStoreKey)||'[]')}catch(e){return []}};
+const escapeHTML=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderSavedBooks(){
+ const list=readBooks(), box=$('savedBooks');
+ if(!list.length){box.textContent='هنوز منبعی ثبت نشده است.';return;}
+ box.innerHTML=list.map((b,i)=>'<div style="background:#fff;border:1px solid #e3ebe9;border-radius:10px;padding:11px;margin:7px 0"><b>'+escapeHTML(b.title)+'</b><div style="font-size:12px;color:#60758a">پایه '+escapeHTML(b.grade)+' · '+escapeHTML(b.subject)+' · سال '+escapeHTML(b.year)+' · صفحات '+escapeHTML(b.pages||'ثبت‌نشده')+'</div>'+(b.note?'<div style="font-size:12px">'+escapeHTML(b.note)+'</div>':'')+(b.url?'<a target="_blank" rel="noopener" href="'+escapeHTML(b.url)+'">بازکردن منبع</a> ':'')+'<button type="button" class="secondary" data-remove-book="'+i+'" style="padding:4px 9px;margin:5px">حذف</button></div>').join('');
+ box.querySelectorAll('[data-remove-book]').forEach(btn=>btn.addEventListener('click',()=>{const a=readBooks();a.splice(Number(btn.dataset.removeBook),1);localStorage.setItem(bookStoreKey,JSON.stringify(a));renderSavedBooks();}));
+}
+$('findOfficialBook').onclick=()=>{const q=new URLSearchParams({title:val('bookSubject'),year:val('bookYear')});$('bookHint').innerHTML='<b>جست‌وجوی کتاب رسمی</b><p style="font-size:13px">در پایگاه رسمی، سال '+escapeHTML(val('bookYear'))+'، دوره ابتدایی، پایه '+escapeHTML(val('bookGrade'))+' و عنوان '+escapeHTML(val('bookSubject'))+' را انتخاب یا جست‌وجو کن.</p><a href="https://chap.sch.ir/" target="_blank" rel="noopener">رفتن به پایگاه رسمی کتاب‌های درسی</a>';window.open('https://chap.sch.ir/','_blank','noopener');};
+$('useBookInHomework').onclick=()=>{$('grade').value=val('bookGrade');$('year').value=val('bookYear');$('subject').value=val('bookSubject');$('book').value=val('bookSubject')+' پایه '+val('bookGrade');document.querySelector('[data-tab="homework"]').click();window.scrollTo({top:0,behavior:'smooth'});};
+$('saveBook').onclick=()=>{const title=val('customBookTitle').trim();if(!title){alert('عنوان کتاب یا منبع را وارد کن.');return;}const url=val('customBookUrl').trim();if(url&&!/^https?:\/\//i.test(url)){alert('پیوند باید با https:// یا http:// شروع شود.');return;}const a=readBooks();a.unshift({title,grade:val('bookGrade'),subject:val('bookSubject'),year:val('bookYear'),pages:val('customBookPages'),url,note:val('customBookNote')});localStorage.setItem(bookStoreKey,JSON.stringify(a));$('customBookTitle').value='';$('customBookPages').value='';$('customBookUrl').value='';$('customBookNote').value='';renderSavedBooks();alert('منبع در فهرست همین دستگاه ذخیره شد.');};
+renderSavedBooks();
+
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');['homework','exam','about'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.tab));}));
 const $=id=>document.getElementById(id), val=id=>$(id).value;
 const templates={
