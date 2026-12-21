@@ -103,6 +103,7 @@ renderSavedBooks();
 
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');['homework','exam','about'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.tab));}));
 const $=id=>document.getElementById(id), val=id=>$(id).value;
+renderSavedBooks();
 const templates={
 'تمرین نوشتاری':(topic)=>[`با زبان خودت توضیح بده «${topic}» یعنی چه.`,`دو نمونه از «${topic}» بنویس و تفاوت آن‌ها را توضیح بده.`,`یک پرسش درباره «${topic}» طراحی کن و پاسخ آن را بنویس.`],
 'معما و بازی':(topic)=>[`برای مرور «${topic}» یک معما بساز که هم‌کلاسی‌ات بتواند حل کند.`,`بازی پرسش و پاسخ طراحی کن: سه پرسش کوتاه درباره «${topic}» بنویس.`],
