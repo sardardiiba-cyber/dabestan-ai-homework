@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b46"><title>دبستان‌یار | دستیار آموزشی آموزگار</title>
+<style>
+:root{--ink:#172b4d;--muted:#718096;--navy:#132d4b;--teal:#087f78;--teal2:#12a398;--gold:#e8b85b;--paper:#f3f6fb;--line:#e6ecf3;--white:#fff;--shadow:0 18px 48px rgba(24,49,78,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 92% 4%,#e0f2ef 0,transparent 28%),var(--paper);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;line-height:1.85}
+header{background:linear-gradient(115deg,#10243e 0%,#17445a 58%,#087f78 100%);color:#fff;padding:19px max(18px,calc((100% - 1160px)/2));position:relative;overflow:hidden}header:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #ffffff20;border-radius:50%;left:-90px;top:-210px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;position:relative;z-index:1}.brand{font-size:25px;font-weight:900;letter-spacing:-.7px}.brand span{color:#f2c96f}.tag{font-size:12px;color:#d9e8ef;background:#ffffff12;border:1px solid #ffffff22;padding:7px 13px;border-radius:30px}
+main{max-width:1160px;margin:30px auto;padding:0 18px}.intro{background:linear-gradient(120deg,#fff 0%,#f0faf8 100%);border:1px solid #e1efed;border-radius:24px;padding:26px 28px;margin-bottom:20px;position:relative;overflow:hidden;box-shadow:var(--shadow)}.intro:after{content:"✦";position:absolute;left:35px;top:3px;font-size:110px;color:#0b8d8110}.intro h1{font-size:clamp(22px,3vw,30px);margin:0 0 5px;color:#142e4a;position:relative}.intro p{color:var(--muted);margin:0;position:relative}.intro .welcome{font-size:12px;color:var(--teal);font-weight:800;margin-bottom:5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:17px 0 22px}.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 7px 22px #19344a08}.staticon{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:#e8f5f2;color:var(--teal);font-size:19px}.stat b{display:block;font-size:13px}.stat small{color:var(--muted);font-size:11px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 13px;padding:6px;background:#e9eef4;border-radius:15px;width:max-content;max-width:100%}.tab{border:0;background:transparent;color:#53657b;padding:10px 17px;border-radius:11px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:.2s}.tab:hover{color:var(--teal)}.tab.active{background:#fff;color:var(--teal);box-shadow:0 4px 12px #203b570f}
+.panel{background:#fff;border:1px solid var(--line);border-radius:21px;padding:24px;box-shadow:var(--shadow);animation:fade .25s ease}@keyframes fade{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:none}}.panel h2{font-size:19px;margin:0 0 19px;color:#173653;display:flex;align-items:center;gap:10px}.panel h2:before{content:"";width:5px;height:23px;background:linear-gradient(var(--teal2),var(--gold));border-radius:5px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;font-weight:800;color:#42566e}.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid #dfe7ef;border-radius:11px;background:#fbfcfe;font:inherit;font-size:13px;color:var(--ink);min-width:0;outline:none;transition:.2s}.field input:focus,.field select:focus,.field textarea:focus{border-color:#5bb8ad;box-shadow:0 0 0 3px #0e978b16;background:white}.field textarea{min-height:100px;resize:vertical}.wide{grid-column:1/-1}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:19px}.primary,.secondary{border:0;border-radius:11px;padding:11px 18px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:.2s}.primary{background:linear-gradient(110deg,#12324f,#087f78);color:#fff;box-shadow:0 7px 17px #087f7829}.primary:hover{transform:translateY(-1px);box-shadow:0 10px 22px #087f7838}.secondary{background:#eaf5f3;color:#08756e}.secondary:hover{background:#dcefeb}
+.result{display:none;margin-top:19px;padding:17px;border:1px solid #cfe7e1;background:#f6fcfa;border-radius:14px}.result textarea{width:100%;min-height:280px;border:1px solid #dce9e5;border-radius:10px;padding:13px;font:13px/2 Tahoma;background:white;color:var(--ink);white-space:pre-wrap}
+.note{font-size:11px;color:#7a8a9b;margin-top:16px;background:#f6f8fb;border-radius:10px;padding:10px 12px}.hidden{display:none!important}.pill{display:inline-block;background:#fff3d8;color:#805d18;border-radius:30px;padding:3px 10px;font-size:10px;font-weight:700}.checkrow{display:flex;gap:8px;flex-wrap:wrap}.checkrow label{font-size:12px;background:#f4f7fa;border:1px solid #e7edf3;padding:8px 11px;border-radius:10px;color:#4b5e72}.checkrow input{accent-color:var(--teal)}.sectionlabel{font-size:13px;font-weight:900;margin:19px 0 9px;color:#29445f}.status{background:#eff8f6;border-right:3px solid var(--teal);padding:12px 14px;border-radius:9px;font-size:13px}
+footer{text-align:center;color:#8a98a8;padding:27px;font-size:11px}
+@media(max-width:760px){main{margin:20px auto;padding:0 12px}.grid{grid-template-columns:1fr 1fr}.panel{padding:18px}.stats{gap:8px}.stat{padding:10px}.staticon{width:33px;height:33px}.intro{padding:21px}.brand{font-size:21px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.tag{font-size:11px}.tabs{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}.tab{padding:9px 5px;font-size:11px}.stats{grid-template-columns:1fr}.stat{padding:9px 12px}.intro:after{left:10px;font-size:75px}.actions>*{flex:1}}
+@media print{header,.tabs,.stats,.actions,.note,footer{display:none!important}body{background:white}.panel{box-shadow:none;border:0}.result{display:block!important}}
+</style></head>
+<body>
+<header><div class="top"><div class="brand">دبستان<span>‌یار</span></div><div class="tag">✦ دستیار هوشمند آموزگار · پایه اول تا ششم</div></div></header>
+<main><section class="intro"><div class="welcome">به فضای کاری دبستان‌یار خوش آمدید</div><h1>یادگیری عمیق‌تر، با طراحی آموزشی هوشمند</h1><p>تکلیف‌های هدفمند بسازید، آزمون طراحی کنید و مسیر یادگیری دانش‌آموزان را بهتر دنبال کنید.</p></section>
+<div class="stats"><div class="stat"><div class="staticon">✎</div><div><b>تکلیف‌ساز آموزشی</b><small>فعالیت متناسب با پایه و درس</small></div></div><div class="stat"><div class="staticon">✓</div><div><b>آزمون‌ساز کلاسی</b><small>طراحی پرسش و سنجش یادگیری</small></div></div><div class="stat"><div class="staticon">▤</div><div><b>ویژه آموزگاران ابتدایی</b><small>پایه‌های اول تا ششم</small></div></div></div>
+<div class="tabs"><button class="tab active" data-tab="homework">تکلیف‌ساز</button><button class="tab" data-tab="exam">آزمون‌ساز</button><button class="tab" data-tab="books">بانک کتاب‌ها</button><button class="tab" data-tab="about">راهنما و وضعیت</button></div>
+<section id="homework" class="panel"><h2>طراحی تکلیف آموزشی <span class="pill">مرحله دوم توسعه</span></h2>
+<div class="grid">
+<div class="field"><label>پایه تحصیلی</label><select id="grade"><option>اول</option><option>دوم</option><option>سوم</option><option>چهارم</option><option>پنجم</option><option>ششم</option></select></div>
+<div class="field"><label>درس</label><select id="subject"><option>فارسی</option><option>ریاضی</option><option>علوم</option><option>مطالعات اجتماعی</option><option>قرآن</option><option>هدیه‌های آسمان</option><option>هنر</option></select></div>
+<div class="field"><label>سال تحصیلی</label><input id="year" value="۱۴۰۵-۱۴۰۶"></div>
+<div class="field"><label>نام کتاب / عنوان فصل</label><input id="book" placeholder="مثلاً ریاضی، فصل اندازه‌گیری"></div>
+<div class="field"><label>صفحه یا صفحات</label><input id="pages" placeholder="مثلاً ۱۲ تا ۱۵ یا ۱۲، ۱۸"></div>
+<div class="field"><label>تعداد فعالیت</label><input id="count" type="number" min="1" max="20" value="5"></div>
+<div class="field"><label>زمان پیشنهادی (دقیقه)</label><input id="duration" type="number" min="5" value="30"></div>
+<div class="field"><label>شیوه انجام</label><select id="mode"><option>ترکیبی</option><option>کتبی</option><option>شفاهی</option><option>عملی و دست‌ورزی</option><option>گروهی</option></select></div>
+<div class="field"><label>نیاز به کمک والدین</label><select id="parents"><option>ترجیحاً بدون کمک والدین</option><option>با کمک محدود والدین</option><option>با همراهی والدین</option></select></div>
+<div class="field"><label>وسایل در دسترس</label><input id="materials" placeholder="مداد، کاغذ، لیوان، دانه‌ها..."></div>
+<div class="field"><label>خروجی موردنظر</label><select id="format"><option>دفتر مشق</option><option>قابل چاپ</option><option>ارسال در پیام‌رسان</option><option>فعالیت عملی در خانه</option></select></div>
+<div class="field"><label>پاسخ‌نامه</label><select id="answers"><option>همراه راهنمای پاسخ برای آموزگار</option><option>بدون پاسخ‌نامه</option></select></div>
+<div class="field wide"><label>محتوای درس، نکته‌ها یا متن کوتاهی از صفحه‌های کتاب (برای مرتبط‌شدن فعالیت‌ها)</label><textarea id="lesson" placeholder="مثلاً دانش‌آموز در این درس با جمع دو عدد دورقمی بدون انتقال آشنا می‌شود. چند نمونه یا نکته مهم را بنویسید..."></textarea></div>
+<div class="field wide"><label>هدف یا توضیح ویژه آموزگار</label><textarea id="goal" placeholder="مثلاً تمرین جمع و تفریق با مثال‌های زندگی روزمره"></textarea></div>
+</div>
+<div class="sectionlabel">سطح‌های موردنیاز</div><div class="checkrow"><label><input type="checkbox" class="level" value="آسان / نیازمند تقویت" checked> آسان / نیازمند تقویت</label><label><input type="checkbox" class="level" value="متوسط / استاندارد" checked> متوسط / استاندارد</label><label><input type="checkbox" class="level" value="دشوار / پیشرفته"> دشوار / پیشرفته</label></div>
+<div class="sectionlabel">نوع فعالیت‌های دلخواه</div><div class="checkrow"><label><input type="checkbox" class="kind" value="تمرین نوشتاری" checked> تمرین نوشتاری</label><label><input type="checkbox" class="kind" value="معما و بازی"> معما و بازی</label><label><input type="checkbox" class="kind" value="زندگی روزمره"> زندگی روزمره</label><label><input type="checkbox" class="kind" value="فعالیت عملی و آزمایش ساده"> عملی و آزمایش ساده</label><label><input type="checkbox" class="kind" value="هنری و خلاقانه"> هنری و خلاقانه</label><label><input type="checkbox" class="kind" value="پروژه کوچک"> پروژه کوچک</label></div>
+<div class="status" style="margin:14px 0">
+<b>اتصال موتور هوش مصنوعی (اختیاری)</b>
+<p style="font-size:12px;margin:4px 0 8px">پس از انتشار سرویس امن، نشانی Worker را اینجا وارد کن. این نشانی فقط در مرورگر همین دستگاه ذخیره می‌شود.</p>
+<div class="grid"><div class="field wide"><label>نشانی سرویس هوش مصنوعی</label><input id="aiEndpoint" type="url" placeholder="https://your-worker.your-subdomain.workers.dev"></div></div>
+<div class="actions"><button type="button" class="secondary" id="saveAIEndpoint">ذخیره نشانی</button><button type="button" class="secondary" id="testAIEndpoint">آزمایش اتصال</button><button type="button" class="primary" id="makeHomeworkAI">تولید تکلیف با هوش مصنوعی</button></div>
+<div id="aiStatus" class="note" aria-live="polite">هنوز سرویس هوش مصنوعی متصل نشده است؛ تولید معمولی همچنان قابل استفاده است.</div>
+</div><div class="actions"><button class="primary" id="makeHomework">تولید پیش‌نویس تکلیف</button><button class="secondary" id="copyHomework">کپی متن</button><button class="secondary" onclick="window.print()">چاپ</button></div>
+<div class="result" id="homeworkResult"><b>پیش‌نویس قابل ویرایش</b><textarea id="homeworkText" spellcheck="false"></textarea></div>
+<p class="note">این نسخه از متن درس و الگوهای آموزشی برای تولید پیش‌نویس استفاده می‌کند؛ هنوز مدل هوش مصنوعی متصل نیست. برای خروجی دقیق‌تر، متن استخراج‌شده از PDF یا خلاصه درس را وارد کنید.</p>
+</section>
+<section id="exam" class="panel hidden"><h2>طراحی آزمون آنلاین</h2><div class="grid">
+<div class="field"><label>منبع آزمون</label><select id="source"><option>تکالیف ساخته‌شده امروز</option><option>صفحات انتخابی کتاب درسی</option><option>محتوای دلخواه آموزگار</option><option>آزمون ترکیبی</option></select></div>
+<div class="field"><label>پایه</label><select id="egrade"><option>اول</option><option>دوم</option><option>سوم</option><option>چهارم</option><option>پنجم</option><option>ششم</option></select></div>
+<div class="field"><label>تعداد سؤال</label><input id="qcount" type="number" min="1" max="40" value="5"></div>
+<div class="field"><label>نوع سؤال</label><select id="qtype"><option>ترکیبی</option><option>چندگزینه‌ای</option><option>تشریحی</option><option>صحیح / غلط</option><option>جای خالی</option><option>وصل‌کردنی</option></select></div>
+<div class="field"><label>تعداد گزینه‌ها (تستی)</label><select id="options"><option>۲</option><option>۳</option><option selected>۴</option></select></div>
+<div class="field"><label>سطح دشواری</label><select id="elevel"><option>ترکیبی</option><option>آسان</option><option>متوسط</option><option>دشوار</option></select></div>
+<div class="field"><label>مدت آزمون (دقیقه، اختیاری)</label><input id="etime" type="number" min="1" placeholder="بدون محدودیت"></div>
+<div class="field"><label>نام و نام خانوادگی دانش‌آموز</label><input id="student" placeholder="نام دانش‌آموز"></div>
+<div class="field"><label>کلاس و تاریخ</label><input id="classdate" placeholder="مثلاً سوم الف - ۱۴۰۵/۰۹/۲۰"></div>
+<div class="field wide"><label>موضوع یا صفحات / توضیح محتوا</label><textarea id="examtopic" placeholder="موضوع آزمون یا شماره صفحات را بنویسید"></textarea></div>
+</div><div class="actions"><button class="primary" id="makeExam">ساخت نمونه آزمون</button></div><div class="result" id="examResult"></div><p class="note">اجرای آزمون برای دانش‌آموز، این نسخه می‌تواند از متن واردشده سؤال‌های تمرینی بسازد و پاسخ‌های عینی را در همان صفحه تصحیح کند؛ پاسخ تشریحی و ذخیره نتایج هنوز به بررسی آموزگار و سرویس سمت سرور نیاز دارند.</p></section>
+<section id="books" class="panel hidden">
+<h2>بانک کتاب‌ها و منابع آموزشی</h2>
+<p style="color:#718096;font-size:13px;margin:-8px 0 18px">کتاب و منبع موردنیاز را بر اساس پایه و درس پیدا کن؛ سپس مشخصات منابعی را که استفاده می‌کنی در فهرست شخصی این مرورگر نگه دار.</p>
+<div class="status" style="margin-bottom:16px">منبع رسمی دریافت کتاب‌های درسی: <a href="https://chap.sch.ir/" target="_blank" rel="noopener">پایگاه کتاب‌های درسی آموزش‌وپرورش (chap.sch.ir)</a>. فایل کتاب‌ها در این مرحله داخل سایت کپی یا بازنشر نمی‌شوند.</div>
+<div class="grid">
+<div class="field"><label>سال تحصیلی</label><select id="bookYear"><option>۱۴۰۵-۱۴۰۶</option><option>۱۴۰۴-۱۴۰۵</option><option>۱۴۰۳-۱۴۰۴</option></select></div>
+<div class="field"><label>پایه</label><select id="bookGrade"><option>اول</option><option>دوم</option><option>سوم</option><option>چهارم</option><option>پنجم</option><option>ششم</option></select></div>
+<div class="field"><label>درس</label><select id="bookSubject"><option>فارسی</option><option>نگارش فارسی</option><option>ریاضی</option><option>علوم تجربی</option><option>قرآن</option><option>هدیه‌های آسمان</option><option>مطالعات اجتماعی</option><option>هنر</option><option>تفکر و پژوهش</option><option>کار و فناوری</option></select></div>
+</div>
+<div class="sectionlabel">خواندن صفحات PDF کتاب</div>
+<div class="status" style="margin-bottom:12px">فایل PDF را از دستگاه انتخاب کن؛ فقط صفحه‌هایی که مشخص می‌کنی خوانده می‌شوند. فایل به GitHub یا سرور ارسال و ذخیره نمی‌شود.</div>
+<div class="grid">
+<div class="field"><label>انتخاب فایل PDF کتاب</label><input id="bookPdfFile" type="file" accept="application/pdf,.pdf"></div>
+<div class="field"><label>صفحه‌های موردنظر</label><input id="pdfPages" placeholder="مثلاً ۳ تا ۶، ۹، ۱۲"></div>
+<div class="field"><label> </label><button class="secondary" id="extractPdf" type="button">استخراج متن صفحه‌ها</button></div>
+</div>
+<div id="pdfStatus" class="note" role="status">هنوز فایلی انتخاب نشده است. برای جلوگیری از فشار به گوشی، در هر نوبت حداکثر ۲۰ صفحه استخراج می‌شود.</div>
+<div class="field wide" style="margin-top:12px"><label>متن استخراج‌شده از PDF (قابل ویرایش)</label><textarea id="pdfExtractedText" placeholder="متن صفحه‌های انتخابی پس از استخراج اینجا نمایش داده می‌شود..." style="min-height:150px"></textarea></div>
+<div class="actions"><button class="primary" id="sendPdfText" type="button">انتقال متن به تکلیف‌ساز</button><button class="secondary" id="clearPdfText" type="button">پاک‌کردن متن</button></div>
+<div class="actions"><button class="primary" id="findOfficialBook">راهنمای یافتن کتاب رسمی</button><button class="secondary" id="useBookInHomework">انتقال مشخصات به تکلیف‌ساز</button></div>
+<div id="bookHint" class="result" style="display:block"><b>راهنمای جست‌وجو</b><p style="margin:5px 0;font-size:13px">پایه، درس و سال را انتخاب کن. با زدن دکمه راهنما، پایگاه رسمی در صفحه‌ای جدا باز می‌شود. در آنجا سال تحصیلی، دوره ابتدایی و پایه را انتخاب و عنوان کتاب را جست‌وجو کن.</p></div>
+<div class="sectionlabel">ثبت منبع در فهرست شخصی</div>
+<div class="grid">
+<div class="field"><label>عنوان کتاب یا منبع</label><input id="customBookTitle" placeholder="مثلاً ریاضی پایه چهارم"></div>
+<div class="field"><label>شماره صفحه یا صفحات</label><input id="customBookPages" placeholder="مثلاً ۲۰ تا ۲۵"></div>
+<div class="field"><label>پیوند منبع (اختیاری)</label><input id="customBookUrl" type="url" placeholder="https://..."></div>
+<div class="field wide"><label>یادداشت آموزگار (اختیاری)</label><textarea id="customBookNote" placeholder="موضوع درس، فصل، هدف آموزشی یا توضیح کوتاه"></textarea></div>
+</div>
+<div class="actions"><button class="primary" id="saveBook">ذخیره در فهرست این دستگاه</button></div>
+<div class="sectionlabel">منابع ثبت‌شده</div><div id="savedBooks" class="status">هنوز منبعی ثبت نشده است.</div>
+<p class="note">توجه: این فهرست فعلاً فقط در حافظه مرورگر همین دستگاه ذخیره می‌شود؛ با پاک‌کردن داده‌های مرورگر یا استفاده از دستگاه دیگر منتقل نمی‌شود. استخراج متن PDF در مرورگر فراهم است؛ صفحه‌های اسکن‌شده به OCR نیاز دارند.</p>
+</section>
+<section id="about" class="panel hidden"><h2>راهنما و وضعیت پروژه</h2><div class="status">نسخه دوم رابط کاربری: تکلیف‌ساز با ورودی محتوای درس، چند سطح دشواری، انواع فعالیت و متن قابل ویرایش.</div><ul><li>بانک کتاب‌های رسمی و بارگذاری PDF هنوز اضافه نشده است.</li><li>اتصال هوش مصنوعی نیازمند سرویس سمت سرور و کلید امن است؛ کلید نباید در فایل‌های عمومی GitHub قرار گیرد.</li><li>آزمون آنلاین، حساب معلم، ذخیره امن نتایج و تصحیح هوشمند در مراحل بعدی ساخته می‌شوند.</li><li>در این نسخه اطلاعات دانش‌آموز در جایی ذخیره یا ارسال نمی‌شود.</li></ul></section>
+</main><footer>دبستان‌یار · پروژه آموزشی در حال توسعه</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<script>
+const $=id=>document.getElementById(id), val=id=>$(id).value;
+
+// بانک منابع محلی مرورگر؛ بدون ارسال اطلاعات به سرور
+const bookStoreKey='dabestanyar_saved_sources_v1';
+const readBooks=()=>{try{return JSON.parse(localStorage.getItem(bookStoreKey)||'[]')}catch(e){return []}};
+const escapeHTML=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderSavedBooks(){
+ const list=readBooks(), box=$('savedBooks');
+ if(!list.length){box.textContent='هنوز منبعی ثبت نشده است.';return;}
+ box.innerHTML=list.map((b,i)=>'<div style="background:#fff;border:1px solid #e3ebe9;border-radius:10px;padding:11px;margin:7px 0"><b>'+escapeHTML(b.title)+'</b><div style="font-size:12px;color:#60758a">پایه '+escapeHTML(b.grade)+' · '+escapeHTML(b.subject)+' · سال '+escapeHTML(b.year)+' · صفحات '+escapeHTML(b.pages||'ثبت‌نشده')+'</div>'+(b.note?'<div style="font-size:12px">'+escapeHTML(b.note)+'</div>':'')+(b.url?'<a target="_blank" rel="noopener" href="'+escapeHTML(b.url)+'">بازکردن منبع</a> ':'')+'<button type="button" class="secondary" data-remove-book="'+i+'" style="padding:4px 9px;margin:5px">حذف</button></div>').join('');
+ box.querySelectorAll('[data-remove-book]').forEach(btn=>btn.addEventListener('click',()=>{const a=readBooks();a.splice(Number(btn.dataset.removeBook),1);localStorage.setItem(bookStoreKey,JSON.stringify(a));renderSavedBooks();}));
+}
+$('findOfficialBook').onclick=()=>{const q=new URLSearchParams({title:val('bookSubject'),year:val('bookYear')});$('bookHint').innerHTML='<b>جست‌وجوی کتاب رسمی</b><p style="font-size:13px">در پایگاه رسمی، سال '+escapeHTML(val('bookYear'))+'، دوره ابتدایی، پایه '+escapeHTML(val('bookGrade'))+' و عنوان '+escapeHTML(val('bookSubject'))+' را انتخاب یا جست‌وجو کن.</p><a href="https://chap.sch.ir/" target="_blank" rel="noopener">رفتن به پایگاه رسمی کتاب‌های درسی</a>';window.open('https://chap.sch.ir/','_blank','noopener');};
+$('useBookInHomework').onclick=()=>{$('grade').value=val('bookGrade');$('year').value=val('bookYear');$('subject').value=val('bookSubject');$('book').value=val('bookSubject')+' پایه '+val('bookGrade');document.querySelector('[data-tab="homework"]').click();window.scrollTo({top:0,behavior:'smooth'});};
+$('saveBook').onclick=()=>{const title=val('customBookTitle').trim();if(!title){alert('عنوان کتاب یا منبع را وارد کن.');return;}const url=val('customBookUrl').trim();if(url&&!/^https?:\/\//i.test(url)){alert('پیوند باید با https:// یا http:// شروع شود.');return;}const a=readBooks();a.unshift({title,grade:val('bookGrade'),subject:val('bookSubject'),year:val('bookYear'),pages:val('customBookPages'),url,note:val('customBookNote')});localStorage.setItem(bookStoreKey,JSON.stringify(a));$('customBookTitle').value='';$('customBookPages').value='';$('customBookUrl').value='';$('customBookNote').value='';renderSavedBooks();alert('منبع در فهرست همین دستگاه ذخیره شد.');};
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');['homework','exam','books','about'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.tab));}));
+renderSavedBooks();
+
+// استخراج سبک PDF در مرورگر؛ فایل هرگز بارگذاری یا ارسال نمی‌شود.
+function parsePdfPageList(raw,total){
+ raw=String(raw).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+ const pages=new Set();
+ raw.split(/[،,؛;]/).map(x=>x.trim()).filter(Boolean).forEach(part=>{
+  const m=part.match(/^(\d+)\s*(?:تا|-|–)\s*(\d+)$/);
+  if(m){let a=Number(m[1]),b=Number(m[2]);if(a>b)[a,b]=[b,a];for(let p=a;p<=b&&p-a<20;p++)pages.add(p);}
+  else if(/^\d+$/.test(part))pages.add(Number(part));
+ });
+ const out=[...pages].sort((a,b)=>a-b);
+ if(!out.length)throw new Error('شماره صفحه‌ها را درست وارد کن؛ نمونه: ۳ تا ۶، ۹');
+ if(out.some(p=>p<1||p>total))throw new Error('شماره صفحه باید بین ۱ تا '+total+' باشد.');
+ if(out.length>20)throw new Error('در هر نوبت حداکثر ۲۰ صفحه قابل استخراج است. صفحه‌ها را در چند نوبت انتخاب کن.');
+ return out;
+}
+$('extractPdf').onclick=async()=>{
+ const file=$('bookPdfFile').files[0], status=$('pdfStatus'), out=$('pdfExtractedText');
+ if(!file){status.textContent='ابتدا فایل PDF را انتخاب کن.';return;}
+ if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf')){status.textContent='فقط فایل PDF پشتیبانی می‌شود.';return;}
+ if(file.size>35*1024*1024){status.textContent='حجم فایل بیشتر از ۳۵ مگابایت است. لطفاً نسخه کم‌حجم‌تر کتاب را انتخاب کن.';return;}
+ const btn=$('extractPdf');btn.disabled=true;btn.textContent='در حال استخراج...';status.textContent='در حال آماده‌سازی PDF در همین مرورگر...';
+ try{
+  if(!window.pdfjsLib)throw new Error('کتابخانه PDF بارگذاری نشده است. اتصال اینترنت را بررسی و صفحه را دوباره باز کن.');
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const data=await file.arrayBuffer();
+  const pdf=await pdfjsLib.getDocument({data}).promise;
+  const pages=parsePdfPageList(val('pdfPages'),pdf.numPages);
+  const chunks=[];
+  for(const p of pages){
+   status.textContent='در حال خواندن صفحه '+p+' از '+pdf.numPages+'...';
+   const page=await pdf.getPage(p), content=await page.getTextContent();
+   const text=content.items.map(item=>item.str||'').join(' ').replace(/\s+/g,' ').trim();
+   chunks.push('--- صفحه '+p+' ---\n'+(text||'[متن قابل استخراج نیست؛ احتمالاً صفحه تصویری است.]'));
+   page.cleanup();
+  }
+  out.value=chunks.join('\n\n').slice(0,40000);
+  status.textContent='استخراج '+pages.length+' صفحه انجام شد. اگر صفحه‌ای اسکن‌شده باشد ممکن است متن آن قابل استخراج نباشد؛ برای آن صفحه به OCR نیاز است.';
+  pdf.destroy();
+ }catch(e){status.textContent='استخراج انجام نشد: '+(e.message||'خطای ناشناخته');}
+ finally{btn.disabled=false;btn.textContent='استخراج متن صفحه‌ها';}
+};
+$('sendPdfText').onclick=()=>{
+ const extracted=val('pdfExtractedText').trim();
+ if(!extracted){alert('ابتدا متن PDF را استخراج یا وارد کن.');return;}
+ const lesson=$('lesson');lesson.value=(lesson.value.trim()?lesson.value.trim()+'\n\n':'')+extracted;
+ document.querySelector('[data-tab="homework"]').click();window.scrollTo({top:0,behavior:'smooth'});
+};
+$('clearPdfText').onclick=()=>{$('pdfExtractedText').value='';$('pdfStatus').textContent='متن استخراج‌شده پاک شد.';};
+
+
+// اتصال امن به موتور هوش مصنوعی؛ نشانی سرویس فقط در همین مرورگر ذخیره می‌شود.
+const aiEndpointKey='dabestanyar_ai_endpoint_v1';
+const savedAIEndpoint=localStorage.getItem(aiEndpointKey)||location.origin;
+if($('aiEndpoint')) $('aiEndpoint').value=savedAIEndpoint;
+$('saveAIEndpoint')?.addEventListener('click',()=>{
+ const endpoint=val('aiEndpoint').trim().replace(/\/$/,'');
+ if(endpoint && !/^https:\/\/[a-z0-9.-]+(?::\d+)?$/i.test(endpoint)){alert('نشانی باید یک آدرس HTTPS معتبر و بدون مسیر اضافی باشد.');return;}
+ localStorage.setItem(aiEndpointKey,endpoint);$('aiStatus').textContent=endpoint?'نشانی سرویس ذخیره شد.':'نشانی سرویس پاک شد.';
+});
+async function callDabestanAI(action,payload){
+ const endpoint=(localStorage.getItem(aiEndpointKey)||'').replace(/\/$/,'');
+ if(!endpoint) throw new Error('ابتدا نشانی Worker را وارد و ذخیره کن.');
+ const response=await fetch(endpoint+'/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,payload})});
+ let data={};try{data=await response.json();}catch(e){}
+ if(!response.ok||!data.ok) throw new Error(data.error||('خطای ارتباط: '+response.status));
+ return data;
+}
+$('testAIEndpoint')?.addEventListener('click',async()=>{
+ const endpoint=(val('aiEndpoint')||'').trim().replace(/\/$/,'');
+ if(!endpoint){$('aiStatus').textContent='ابتدا نشانی Worker را وارد کن.';return;}
+ $('aiStatus').textContent='در حال آزمایش اتصال...';
+ try{const r=await fetch(endpoint+'/');const d=await r.json();if(!r.ok||!d.ok)throw new Error('پاسخ سرویس معتبر نیست.');$('aiStatus').textContent='اتصال برقرار است؛ سرویس آماده دریافت درخواست است.';}
+ catch(e){$('aiStatus').textContent='اتصال برقرار نشد: '+e.message;}
+});
+$('makeHomeworkAI')?.addEventListener('click',async()=>{
+ const levels=[...document.querySelectorAll('.level:checked')].map(x=>x.value),kinds=[...document.querySelectorAll('.kind:checked')].map(x=>x.value);
+ if(!levels.length||!kinds.length){alert('یک سطح و یک نوع فعالیت انتخاب کن.');return;}
+ const btn=$('makeHomeworkAI');btn.disabled=true;btn.textContent='هوش مصنوعی در حال طراحی...';$('aiStatus').textContent='در حال ارسال متن درس و تنظیمات برای تولید تکلیف...';
+ try{
+  const result=await callDabestanAI('homework',{grade:val('grade'),subject:val('subject'),year:val('year'),book:val('book'),pages:val('pages'),count:val('count'),duration:val('duration'),mode:val('mode'),parents:val('parents'),materials:val('materials'),format:val('format'),answers:val('answers'),lesson:val('lesson'),goal:val('goal'),levels:levels.join('، '),kinds:kinds.join('، ')});
+  $('homeworkText').value=result.text;$('homeworkResult').style.display='block';$('aiStatus').textContent='تکلیف با هوش مصنوعی تولید شد. پیش از ارائه، محتوای آموزشی را بازبینی کن.';
+ }catch(e){$('aiStatus').textContent='تولید هوشمند انجام نشد: '+e.message;}
+ finally{btn.disabled=false;btn.textContent='تولید تکلیف با هوش مصنوعی';}
+});
+
+const templates={
+'تمرین نوشتاری':(topic)=>[`با زبان خودت توضیح بده «${topic}» یعنی چه.`,`دو نمونه از «${topic}» بنویس و تفاوت آن‌ها را توضیح بده.`,`یک پرسش درباره «${topic}» طراحی کن و پاسخ آن را بنویس.`],
+'معما و بازی':(topic)=>[`برای مرور «${topic}» یک معما بساز که هم‌کلاسی‌ات بتواند حل کند.`,`بازی پرسش و پاسخ طراحی کن: سه پرسش کوتاه درباره «${topic}» بنویس.`],
+'زندگی روزمره':(topic)=>[`یک نمونه از کاربرد «${topic}» در خانه یا محله پیدا کن و شرح بده.`,`یک مسئله از زندگی روزمره بساز که برای حل آن به «${topic}» نیاز باشد.`],
+'فعالیت عملی و آزمایش ساده':(topic)=>[`با وسایل ساده و بی‌خطر، یک فعالیت کوتاه برای مشاهده یا تمرین «${topic}» انجام بده و نتیجه را ثبت کن.`,`مراحل انجام یک آزمایش یا مشاهده مرتبط با «${topic}» را در سه گام بنویس. فقط از وسایل بی‌خطر استفاده کن.`],
+'هنری و خلاقانه':(topic)=>[`یک نقاشی، پوستر یا کاردستی ساده درباره «${topic}» بساز و دو جمله درباره آن بنویس.`,`برای «${topic}» یک داستان کوتاه یا تصویر توضیح‌دار آماده کن.`],
+'پروژه کوچک':(topic)=>[`یک پروژه کوچک درباره «${topic}» انجام بده: پرسش، روش کار و نتیجه را ثبت کن.`,`درباره «${topic}» سه نکته یاد بگیر و آن‌ها را در یک برگه آموزشی مرتب کن.`]
+};
+function cleanSentences(raw){return String(raw||'').split(/[\n.!؟?؛]+/).map(x=>x.replace(/\s+/g,' ').trim()).filter(x=>x.length>=18);}
+function keyTerms(raw){const stop=new Set(['برای','است','هست','شود','شده','دارد','دارند','این','آن','یک','های','هایی','درباره','باشد','نیز','اما','اگر','باید','چون','روی','بین','بعد','قبل','بسیار','بیشتر','کمتر']);return [...new Set((String(raw||'').match(/[آ-یA-Za-z0-9]{3,}/g)||[]).filter(w=>!stop.has(w)))];}
+$('makeHomework').onclick=()=>{
+ const levels=[...document.querySelectorAll('.level:checked')].map(x=>x.value),kinds=[...document.querySelectorAll('.kind:checked')].map(x=>x.value);
+ if(!levels.length||!kinds.length){alert('یک سطح و یک نوع فعالیت انتخاب کن.');return;}
+ const src=val('lesson').trim(),sent=cleanSentences(src),topic=val('book').trim()||val('subject'),n=Math.max(1,Math.min(20,Number(val('count'))||5));
+ const bank={'تمرین نوشتاری':['مفهوم این بخش را با زبان خودت توضیح بده.','یک مثال تازه بساز و راه‌حلش را شرح بده.','سه نکته مهم این بخش را بنویس.'],'معما و بازی':['از نکته اصلی درس یک معما بساز و پاسخ بده.','یک بازی پرسش‌وپاسخ سه‌مرحله‌ای طراحی کن.'],'زندگی روزمره':['یک کاربرد این موضوع در خانه یا محله پیدا کن.','یک مسئله روزمره مرتبط بساز و حل کن.'],'فعالیت عملی و آزمایش ساده':['یک مشاهده ساده و بی‌خطر انجام بده و نتیجه را ثبت کن.','یک آزمایش ایمن طراحی کن و پیش‌بینی را با نتیجه مقایسه کن.'],'هنری و خلاقانه':['یک پوستر آموزشی بساز و سه نکته به آن اضافه کن.','موضوع را در قالب داستان یا کمیک چهارقابی توضیح بده.'],'پروژه کوچک':['پروژه‌ای با پرسش، روش، مشاهده و نتیجه طراحی کن.','یک برگه آموزشی برای آموزش این مبحث بساز.']};
+ const out=[`تکلیف پایه ${val('grade')} ـ درس ${val('subject')}`,`سال: ${val('year')} | کتاب: ${val('book')||'—'} | صفحات: ${val('pages')||'—'}`,`موضوع: ${topic} | زمان: ${val('duration')} دقیقه | شیوه: ${val('mode')}`,`وسایل: ${val('materials')||'مداد و کاغذ'} | ${val('parents')} | هدف: ${val('goal')||'مرور و تثبیت'}`,''];let k=0;
+ levels.forEach(level=>{out.push('◆ '+level);for(let i=0;i<n;i++){const kind=kinds[k%kinds.length],pool=bank[kind]||bank['تمرین نوشتاری'];let task=pool[k%pool.length];if(level.startsWith('آسان'))task='با کمک مثال یا تصویر، '+task;if(level.startsWith('دشوار'))task='با استدلال و یک مثال تازه، '+task;const s=sent[k%Math.max(1,sent.length)];if(s)task+='\nنمونه‌ای از متن درس: «'+s.slice(0,200)+'»';out.push((++k)+'. ['+kind+'] '+task);}out.push('');});
+ if(val('answers').includes('همراه'))out.push('راهنمای تصحیح: درستی علمی ۵۰٪، توضیح و استدلال ۳۰٪، کامل‌بودن ۲۰٪.');
+ if(!src)out.push('توجه: متن درس وارد نشده؛ این تکلیف بر اساس موضوع کلی ساخته شده است.');
+ out.push('پیش‌نویس تولیدشده نیازمند بازبینی آموزگار است.');$('homeworkText').value=out.join('\n');$('homeworkResult').style.display='block';
+};
+$('copyHomework').onclick=async()=>{if(!$('homeworkText').value){alert('ابتدا پیش‌نویس را تولید کن.');return;}try{await navigator.clipboard.writeText($('homeworkText').value);alert('متن تکلیف کپی شد.');}catch(e){$('homeworkText').select();document.execCommand('copy');alert('متن انتخاب و کپی شد.');}};
+function makeQuestions(src,n,type,opt){
+ const sentences=cleanSentences(src),terms=keyTerms(src);if(!sentences.length||terms.length<2)return [];
+ const qs=[];for(let i=0;i<n;i++){const sentence=sentences[i%sentences.length],answer=keyTerms(sentence).find(w=>terms.includes(w));if(!answer)continue;
+ const wrong=terms.filter(w=>w!==answer).slice(i%Math.max(1,terms.length-1),i%Math.max(1,terms.length-1)+opt-1);
+ while(wrong.length<opt-1){const w=terms.find(x=>x!==answer&&!wrong.includes(x));if(!w)break;wrong.push(w);}
+ const choices=[answer,...wrong].sort((x,y)=>x.localeCompare(y,'fa')),correct=choices.indexOf(answer),kind=type==='ترکیبی'?['چندگزینه‌ای','صحیح / غلط','جای خالی','تشریحی'][i%4]:type;
+ if(kind==='چندگزینه‌ای')qs.push({type:kind,text:'کدام واژه جای خالی را کامل می‌کند؟\n'+sentence.replace(answer,'……'),choices,correct,answer,explain:'واژه در متن اصلی درس آمده است.'});
+ else if(kind==='صحیح / غلط'){const truth=i%2===0,shown=truth?answer:(wrong[0]||answer);qs.push({type:kind,text:'درستی یا نادرستی جمله را مشخص کن:\n'+sentence.replace(answer,shown),choices:['صحیح','غلط'],correct:truth?0:1,answer:truth?'صحیح':'غلط',explain:'صورت درست: '+sentence});}
+ else if(kind==='تشریحی')qs.push({type:kind,text:'این جمله را با زبان خودت توضیح بده:\n'+sentence,answer:'پاسخ باید مفهوم جمله را درست بیان کند؛ واژه کلیدی: '+answer,explain:'معیار: درستی مفهوم و اشاره به '+answer});
+ else qs.push({type:'جای خالی',text:sentence.replace(answer,'…………'),answer,explain:'واژه حذف‌شده: '+answer});
+ }return qs;
+}
+$('makeExam').onclick=()=>{
+ const n=Math.max(1,Math.min(40,Number(val('qcount'))||5));
+ const src=val('source').includes('تکالیف ساخته‌شده')?(val('homeworkText').trim()||val('examtopic').trim()):val('examtopic').trim()||val('lesson').trim();
+ if(!src){alert('متن درس یا متن استخراج‌شده از PDF را وارد کن.');return;}
+ const qs=makeQuestions(src,n,val('qtype'),Number(val('options'))||4);if(!qs.length){alert('متن کافی نیست؛ چند جمله کامل و دارای واژه‌های محتوایی وارد کن.');return;}
+ const box=$('examResult');box.innerHTML='<b>آزمون آماده اجرا · '+qs.length+' سؤال</b><div class="note">دانش‌آموز: '+escapeHTML(val('student')||'دانش‌آموز')+' | پایه '+escapeHTML(val('egrade'))+' | '+escapeHTML(val('classdate')||'بدون تاریخ')+'<br>کلید پاسخ تا پایان آزمون مخفی است.</div><div id="examQuestions"></div><div class="actions"><button class="primary" id="submitStudentExam" type="button">پایان آزمون و مشاهده نتیجه</button><button class="secondary" id="showTeacherKey" type="button">کلید پاسخ آموزگار</button></div><div id="examFeedback" class="result" style="display:none"></div>';
+ $('examQuestions').innerHTML=qs.map((q,i)=>'<div style="border:1px solid #e3eaf0;border-radius:12px;padding:13px;margin:12px 0"><b>'+(i+1)+'. '+escapeHTML(q.text).replace(/\n/g,'<br>')+'</b><div style="font-size:11px;color:#718096">'+q.type+'</div>'+(q.choices?q.choices.map((v,j)=>'<label style="display:block;padding:5px"><input type="radio" name="examq'+i+'" value="'+j+'"> '+escapeHTML(v)+'</label>').join(''):'<textarea id="examAnswer'+i+'" rows="2" placeholder="پاسخ خود را بنویس..." style="width:100%"></textarea>')+'</div>').join('');
+ $('submitStudentExam').onclick=()=>{let score=0,auto=0;const rows=qs.map((q,i)=>{if(q.choices){auto++;const s=box.querySelector('input[name="examq'+i+'"]:checked'),ok=!!s&&Number(s.value)===q.correct;if(ok)score++;return '<p>'+(i+1)+'. '+(ok?'درست':'نادرست/بی‌پاسخ')+' ـ پاسخ صحیح: '+escapeHTML(q.choices[q.correct])+'<br><small>'+escapeHTML(q.explain)+'</small></p>';}return '<p>'+(i+1)+'. پاسخ تشریحی ثبت شد؛ نیازمند بررسی آموزگار.</p>';}).join('');$('examFeedback').style.display='block';$('examFeedback').innerHTML='<h3>نتیجه آزمون</h3><b>'+score+' از '+auto+' سؤال عینی درست ('+(auto?Math.round(score/auto*100):0)+'٪)</b><p>پاسخ‌های تشریحی خودکار نمره‌گذاری نشده‌اند.</p>'+rows;$('submitStudentExam').disabled=true;};
+ $('showTeacherKey').onclick=()=>alert('کلید آموزگار:\n'+qs.map((q,i)=>(i+1)+'. '+(q.answer||(q.choices?q.choices[q.correct]:'پاسخ تشریحی طبق معیار'))+' ـ '+q.explain).join('\n'));
+ box.style.display='block';
+};
+</script></body></html>
