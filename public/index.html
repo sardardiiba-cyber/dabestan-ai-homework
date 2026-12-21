@@ -192,7 +192,7 @@ $('testAIEndpoint')?.addEventListener('click',async()=>{
  const endpoint=(val('aiEndpoint')||'').trim().replace(/\/$/,'');
  if(!endpoint){$('aiStatus').textContent='ابتدا نشانی Worker را وارد کن.';return;}
  $('aiStatus').textContent='در حال آزمایش اتصال...';
- try{const r=await fetch(endpoint+'/');const d=await r.json();if(!r.ok||!d.ok)throw new Error('پاسخ سرویس معتبر نیست.');$('aiStatus').textContent='اتصال برقرار است؛ سرویس آماده دریافت درخواست است.';}
+ try{const r=await fetch(endpoint+'/health');const d=await r.json();if(!r.ok||!d.ok)throw new Error('پاسخ سرویس معتبر نیست.');$('aiStatus').textContent='اتصال برقرار است؛ سرویس آماده دریافت درخواست است.';}
  catch(e){$('aiStatus').textContent='اتصال برقرار نشد: '+e.message;}
 });
 $('makeHomeworkAI')?.addEventListener('click',async()=>{
