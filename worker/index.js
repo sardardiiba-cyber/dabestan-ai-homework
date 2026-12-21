@@ -1,7 +1,8 @@
 export default {
  async fetch(request, env) {
-  const allowedOrigin = "https://sardardiiba-cyber.github.io";
   const origin = request.headers.get("Origin") || "";
+  const allowedOrigins = new Set([new URL(request.url).origin, "https://sardardiiba-cyber.github.io"]);
+  const allowedOrigin = allowedOrigins.has(origin) ? origin : "null";
   const cors = {
    "Access-Control-Allow-Origin": origin === allowedOrigin ? allowedOrigin : "null",
    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
@@ -14,9 +15,9 @@ export default {
     "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" }
   });
   const url = new URL(request.url);
-  if (request.method === "GET" && url.pathname === "/") return json({ok:true,service:"DabestanYar AI",message:"سرویس آماده دریافت درخواست است."});
+  if (request.method === "GET" && url.pathname === "/") return env.ASSETS.fetch(request);
   if (request.method !== "POST" || url.pathname !== "/api/generate") return json({error:"مسیر درخواست معتبر نیست."},404);
-  if (origin !== allowedOrigin) return json({error:"مبدأ درخواست مجاز نیست."},403);
+  if (!allowedOrigins.has(origin)) return json({error:"مبدأ درخواست مجاز نیست."},403);
   const length = Number(request.headers.get("Content-Length") || 0);
   if (length > 50000) return json({error:"حجم درخواست بیش از حد مجاز است."},413);
   let body;
