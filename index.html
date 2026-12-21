@@ -95,7 +95,7 @@ footer{text-align:center;color:#8a98a8;padding:27px;font-size:11px}
 <section id="about" class="panel hidden"><h2>راهنما و وضعیت پروژه</h2><div class="status">نسخه دوم رابط کاربری: تکلیف‌ساز با ورودی محتوای درس، چند سطح دشواری، انواع فعالیت و متن قابل ویرایش.</div><ul><li>بانک کتاب‌های رسمی و بارگذاری PDF هنوز اضافه نشده است.</li><li>اتصال هوش مصنوعی نیازمند سرویس سمت سرور و کلید امن است؛ کلید نباید در فایل‌های عمومی GitHub قرار گیرد.</li><li>آزمون آنلاین، حساب معلم، ذخیره امن نتایج و تصحیح هوشمند در مراحل بعدی ساخته می‌شوند.</li><li>در این نسخه اطلاعات دانش‌آموز در جایی ذخیره یا ارسال نمی‌شود.</li></ul></section>
 </main><footer>دبستان‌یار · پروژه آموزشی در حال توسعه</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
 <script>
 const $=id=>document.getElementById(id), val=id=>$(id).value;
 
@@ -172,22 +172,41 @@ const templates={
 'هنری و خلاقانه':(topic)=>[`یک نقاشی، پوستر یا کاردستی ساده درباره «${topic}» بساز و دو جمله درباره آن بنویس.`,`برای «${topic}» یک داستان کوتاه یا تصویر توضیح‌دار آماده کن.`],
 'پروژه کوچک':(topic)=>[`یک پروژه کوچک درباره «${topic}» انجام بده: پرسش، روش کار و نتیجه را ثبت کن.`,`درباره «${topic}» سه نکته یاد بگیر و آن‌ها را در یک برگه آموزشی مرتب کن.`]
 };
+function cleanSentences(raw){return String(raw||'').split(/[\\n.!؟?؛]+/).map(x=>x.replace(/\\s+/g,' ').trim()).filter(x=>x.length>=18);}
+function keyTerms(raw){const stop=new Set(['برای','است','هست','شود','شده','دارد','دارند','این','آن','یک','های','هایی','درباره','باشد','نیز','اما','اگر','باید','چون','روی','بین','بعد','قبل','بسیار','بیشتر','کمتر']);return [...new Set((String(raw||'').match(/[آ-یA-Za-z0-9]{3,}/g)||[]).filter(w=>!stop.has(w)))];}
 $('makeHomework').onclick=()=>{
- const levels=[...document.querySelectorAll('.level:checked')].map(x=>x.value), kinds=[...document.querySelectorAll('.kind:checked')].map(x=>x.value);
- if(!levels.length||!kinds.length){alert('لطفاً دست‌کم یک سطح و یک نوع فعالیت انتخاب کن.');return;}
- const topic=val('lesson').trim()||val('book').trim()||val('subject');
- const count=Math.max(1,Math.min(20,Number(val('count'))||5)), grade=val('grade'), subject=val('subject');
- const lines=[`پیش‌نویس تکلیف پایه ${grade} - درس ${subject}`,`سال تحصیلی: ${val('year')} | کتاب/فصل: ${val('book')||'ثبت نشده'} | صفحه‌ها: ${val('pages')||'ثبت نشده'}`,`موضوع مبنا: ${topic}`,`زمان: ${val('duration')} دقیقه | شیوه: ${val('mode')} | کمک والدین: ${val('parents')}`,`وسایل: ${val('materials')||'وسایل معمول و در دسترس'} | قالب: ${val('format')}`,`هدف آموزگار: ${val('goal')||'مرور و تثبیت یادگیری'}`,''];
- let idx=0;
- levels.forEach(level=>{lines.push('◆ سطح '+level);let templatesForLevel=level.startsWith('آسان')?[`با کمک مثال یا تصویر، مفهوم «${topic}» را توضیح بده.`,`دو نمونه ساده از «${topic}» پیدا کن یا بساز.`]:level.startsWith('متوسط')?[`یک تمرین تازه درباره «${topic}» طراحی و حل کن.`,`پاسخ خود را درباره «${topic}» با یک دلیل یا مثال توضیح بده.`]:[`یک مسئله چندمرحله‌ای یا چالش درباره «${topic}» طراحی و راه‌حل آن را توضیح بده.`,`ارتباط «${topic}» را با یک موضوع دیگر پیدا کن و با مثال شرح بده.`];
-  for(let i=0;i<count;i++){const kind=kinds[(idx+i)%kinds.length], pool=templates[kind]||[];const prompt=pool.length?pool[i%pool.length]:templatesForLevel[i%templatesForLevel.length];lines.push(`${i+1}. [${kind}] ${level.startsWith('آسان')?templatesForLevel[i%templatesForLevel.length]:prompt}`);}
-  idx+=count;lines.push('');
- });
- if(val('answers').includes('همراه'))lines.push('راهنمای آموزگار: پاسخ‌ها باید با محتوای تدریس‌شده و متن کتاب تطبیق داده شوند. برای هر فعالیت، معیار پیشنهادی: درستی پاسخ، توضیح یا استدلال، و کامل‌بودن انجام کار.');
- else lines.push('پاسخ‌نامه: درخواست نشده است.');
- lines.push('یادآوری: این متن پیش‌نویس الگومحور است؛ آموزگار پیش از ارائه به دانش‌آموز آن را با درس و صفحه‌های واقعی تطبیق دهد.');
- $('homeworkText').value=lines.join('\n');$('homeworkResult').style.display='block';
+ const levels=[...document.querySelectorAll('.level:checked')].map(x=>x.value),kinds=[...document.querySelectorAll('.kind:checked')].map(x=>x.value);
+ if(!levels.length||!kinds.length){alert('یک سطح و یک نوع فعالیت انتخاب کن.');return;}
+ const src=val('lesson').trim(),sent=cleanSentences(src),topic=val('book').trim()||val('subject'),n=Math.max(1,Math.min(20,Number(val('count'))||5));
+ const bank={'تمرین نوشتاری':['مفهوم این بخش را با زبان خودت توضیح بده.','یک مثال تازه بساز و راه‌حلش را شرح بده.','سه نکته مهم این بخش را بنویس.'],'معما و بازی':['از نکته اصلی درس یک معما بساز و پاسخ بده.','یک بازی پرسش‌وپاسخ سه‌مرحله‌ای طراحی کن.'],'زندگی روزمره':['یک کاربرد این موضوع در خانه یا محله پیدا کن.','یک مسئله روزمره مرتبط بساز و حل کن.'],'فعالیت عملی و آزمایش ساده':['یک مشاهده ساده و بی‌خطر انجام بده و نتیجه را ثبت کن.','یک آزمایش ایمن طراحی کن و پیش‌بینی را با نتیجه مقایسه کن.'],'هنری و خلاقانه':['یک پوستر آموزشی بساز و سه نکته به آن اضافه کن.','موضوع را در قالب داستان یا کمیک چهارقابی توضیح بده.'],'پروژه کوچک':['پروژه‌ای با پرسش، روش، مشاهده و نتیجه طراحی کن.','یک برگه آموزشی برای آموزش این مبحث بساز.']};
+ const out=[`تکلیف پایه ${val('grade')} ـ درس ${val('subject')}`,`سال: ${val('year')} | کتاب: ${val('book')||'—'} | صفحات: ${val('pages')||'—'}`,`موضوع: ${topic} | زمان: ${val('duration')} دقیقه | شیوه: ${val('mode')}`,`وسایل: ${val('materials')||'مداد و کاغذ'} | ${val('parents')} | هدف: ${val('goal')||'مرور و تثبیت'}`,''];let k=0;
+ levels.forEach(level=>{out.push('◆ '+level);for(let i=0;i<n;i++){const kind=kinds[k%kinds.length],pool=bank[kind]||bank['تمرین نوشتاری'];let task=pool[k%pool.length];if(level.startsWith('آسان'))task='با کمک مثال یا تصویر، '+task;if(level.startsWith('دشوار'))task='با استدلال و یک مثال تازه، '+task;const s=sent[k%Math.max(1,sent.length)];if(s)task+='\\nنمونه‌ای از متن درس: «'+s.slice(0,200)+'»';out.push((++k)+'. ['+kind+'] '+task);}out.push('');});
+ if(val('answers').includes('همراه'))out.push('راهنمای تصحیح: درستی علمی ۵۰٪، توضیح و استدلال ۳۰٪، کامل‌بودن ۲۰٪.');
+ if(!src)out.push('توجه: متن درس وارد نشده؛ این تکلیف بر اساس موضوع کلی ساخته شده است.');
+ out.push('پیش‌نویس تولیدشده نیازمند بازبینی آموزگار است.');$('homeworkText').value=out.join('\\n');$('homeworkResult').style.display='block';
 };
 $('copyHomework').onclick=async()=>{if(!$('homeworkText').value){alert('ابتدا پیش‌نویس را تولید کن.');return;}try{await navigator.clipboard.writeText($('homeworkText').value);alert('متن تکلیف کپی شد.');}catch(e){$('homeworkText').select();document.execCommand('copy');alert('متن انتخاب و کپی شد.');}};
-$('makeExam').onclick=()=>{let n=Math.max(1,Math.min(40,Number(val('qcount'))||5));let text=[`نمونه آزمون پایه ${val('egrade')}`,`منبع: ${val('source')} | نوع: ${val('qtype')} | دشواری: ${val('elevel')}`,`دانش‌آموز: ${val('student')||'................'} | کلاس/تاریخ: ${val('classdate')||'................'}`,`زمان: ${val('etime')?val('etime')+' دقیقه':'بدون محدودیت'}`,`موضوع: ${val('examtopic')||'تعیین نشده'}`,''];for(let i=1;i<=n;i++)text.push(`${i}. پرسش شماره ${i}: پرسشی متناسب با محتوای انتخاب‌شده توسط آموزگار وارد شود.\n   پاسخ: ................................................`);text.push('','کلید پاسخ و بارم‌بندی باید پس از تعیین محتوای واقعی سؤال‌ها تکمیل شود.');let r=$('examResult');r.textContent=text.join('\n');r.style.display='block';};
+function makeQuestions(src,n,type,opt){
+ const sentences=cleanSentences(src),terms=keyTerms(src);if(!sentences.length||terms.length<2)return [];
+ const qs=[];for(let i=0;i<n;i++){const sentence=sentences[i%sentences.length],answer=keyTerms(sentence).find(w=>terms.includes(w));if(!answer)continue;
+ const wrong=terms.filter(w=>w!==answer&&!sentence.includes(w)).slice(i%Math.max(1,terms.length-1),i%Math.max(1,terms.length-1)+opt-1);
+ while(wrong.length<opt-1){const w=terms.find(x=>x!==answer&&!wrong.includes(x));if(!w)break;wrong.push(w);}
+ const choices=[answer,...wrong].sort((x,y)=>x.localeCompare(y,'fa')),correct=choices.indexOf(answer),kind=type==='ترکیبی'?['چندگزینه‌ای','صحیح / غلط','جای خالی','تشریحی'][i%4]:type;
+ if(kind==='چندگزینه‌ای')qs.push({type:kind,text:'کدام واژه جای خالی را کامل می‌کند؟\\n'+sentence.replace(answer,'……'),choices,correct,answer,explain:'واژه در متن اصلی درس آمده است.'});
+ else if(kind==='صحیح / غلط'){const truth=i%2===0,shown=truth?answer:(wrong[0]||answer);qs.push({type:kind,text:'درستی یا نادرستی جمله را مشخص کن:\\n'+sentence.replace(answer,shown),choices:['صحیح','غلط'],correct:truth?0:1,answer:truth?'صحیح':'غلط',explain:'صورت درست: '+sentence});}
+ else if(kind==='تشریحی')qs.push({type:kind,text:'این جمله را با زبان خودت توضیح بده:\\n'+sentence,answer:'پاسخ باید مفهوم جمله را درست بیان کند؛ واژه کلیدی: '+answer,explain:'معیار: درستی مفهوم و اشاره به '+answer});
+ else qs.push({type:'جای خالی',text:sentence.replace(answer,'…………'),answer,explain:'واژه حذف‌شده: '+answer});
+ }return qs;
+}
+$('makeExam').onclick=()=>{
+ const n=Math.max(1,Math.min(40,Number(val('qcount'))||5));
+ const src=val('source').includes('تکالیف ساخته‌شده')?(val('homeworkText').trim()||val('examtopic').trim()):val('examtopic').trim()||val('lesson').trim();
+ if(!src){alert('متن درس یا متن استخراج‌شده از PDF را وارد کن.');return;}
+ const qs=makeQuestions(src,n,val('qtype'),Number(val('options'))||4);if(!qs.length){alert('متن کافی نیست؛ چند جمله کامل و دارای واژه‌های محتوایی وارد کن.');return;}
+ const box=$('examResult');box.innerHTML='<b>آزمون آماده اجرا · '+qs.length+' سؤال</b><div class="note">دانش‌آموز: '+escapeHTML(val('student')||'دانش‌آموز')+' | پایه '+escapeHTML(val('egrade'))+' | '+escapeHTML(val('classdate')||'بدون تاریخ')+'<br>کلید پاسخ تا پایان آزمون مخفی است.</div><div id="examQuestions"></div><div class="actions"><button class="primary" id="submitStudentExam" type="button">پایان آزمون و مشاهده نتیجه</button><button class="secondary" id="showTeacherKey" type="button">کلید پاسخ آموزگار</button></div><div id="examFeedback" class="result" style="display:none"></div>';
+ $('examQuestions').innerHTML=qs.map((q,i)=>'<div style="border:1px solid #e3eaf0;border-radius:12px;padding:13px;margin:12px 0"><b>'+(i+1)+'. '+escapeHTML(q.text).replace(/\\n/g,'<br>')+'</b><div style="font-size:11px;color:#718096">'+q.type+'</div>'+(q.choices?q.choices.map((v,j)=>'<label style="display:block;padding:5px"><input type="radio" name="examq'+i+'" value="'+j+'"> '+escapeHTML(v)+'</label>').join(''):'<textarea id="examAnswer'+i+'" rows="2" placeholder="پاسخ خود را بنویس..." style="width:100%"></textarea>')+'</div>').join('');
+ $('submitStudentExam').onclick=()=>{let score=0,auto=0;const rows=qs.map((q,i)=>{if(q.choices){auto++;const s=box.querySelector('input[name="examq'+i+'"]:checked'),ok=!!s&&Number(s.value)===q.correct;if(ok)score++;return '<p>'+(i+1)+'. '+(ok?'درست':'نادرست/بی‌پاسخ')+' ـ پاسخ صحیح: '+escapeHTML(q.choices[q.correct])+'<br><small>'+escapeHTML(q.explain)+'</small></p>';}return '<p>'+(i+1)+'. پاسخ تشریحی ثبت شد؛ نیازمند بررسی آموزگار.</p>';}).join('');$('examFeedback').style.display='block';$('examFeedback').innerHTML='<h3>نتیجه آزمون</h3><b>'+score+' از '+auto+' سؤال عینی درست ('+(auto?Math.round(score/auto*100):0)+'٪)</b><p>پاسخ‌های تشریحی خودکار نمره‌گذاری نشده‌اند.</p>'+rows;$('submitStudentExam').disabled=true;};
+ $('showTeacherKey').onclick=()=>alert('کلید آموزگار:\\n'+qs.map((q,i)=>(i+1)+'. '+(q.answer||(q.choices?q.choices[q.correct]:'پاسخ تشریحی طبق معیار'))+' ـ '+q.explain).join('\\n'));
+ box.style.display='block';
+};
 </script></body></html>
