@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b46"><title>دبستان‌یار | دستیار هوشمند آموزگار</title>
+<style>
+:root{--navy:#102b46;--teal:#168b83;--gold:#e5b85c;--paper:#f4f7fa;--ink:#203247;--muted:#718096;--line:#e4eaf0}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;line-height:1.8}
+header{background:linear-gradient(120deg,#102b46,#174d62);color:white;padding:25px max(20px,calc((100% - 1120px)/2));}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:23px;font-weight:800}.brand span{color:var(--gold)}.tag{font-size:12px;color:#d9e7ef}
+main{max-width:1120px;margin:26px auto;padding:0 16px}.intro{margin-bottom:20px}.intro h1{font-size:24px;margin:0 0 5px}.intro p{color:var(--muted);margin:0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tab{border:1px solid var(--line);background:white;color:var(--navy);padding:10px 18px;border-radius:12px;font:inherit;cursor:pointer}.tab.active{background:var(--teal);color:white;border-color:var(--teal)}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 28px #19344a0a}.panel h2{font-size:19px;margin:0 0 16px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:13px;font-weight:700}.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid #d9e2eb;border-radius:10px;background:white;font:inherit;color:var(--ink);min-width:0}.field textarea{min-height:90px;resize:vertical}.wide{grid-column:1/-1}.checks{display:flex;gap:12px;flex-wrap:wrap}.checks label{font-weight:400;background:#f4f8fa;padding:7px 10px;border-radius:9px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.primary,.secondary{border:0;border-radius:10px;padding:11px 18px;font:inherit;cursor:pointer}.primary{background:var(--navy);color:white}.secondary{background:#e8f4f2;color:#116e68}.result{display:none;margin-top:18px;padding:16px;border:1px dashed #9bc9c2;background:#f4fbf9;border-radius:12px;white-space:pre-wrap}
+.note{font-size:12px;color:var(--muted);margin-top:16px}.hidden{display:none!important}.pill{display:inline-block;background:#fff3d8;color:#805d18;border-radius:30px;padding:3px 10px;font-size:11px}
+footer{text-align:center;color:#8a98a8;padding:26px;font-size:12px}
+@media(max-width:720px){.grid{grid-template-columns:1fr 1fr}.panel{padding:16px}.brand{font-size:19px}}
+@media(max-width:440px){.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}
+</style></head>
+<body>
+<header><div class="top"><div class="brand">دبستان<span>‌یار</span></div><div class="tag">دستیار آموزشی آموزگاران پایه اول تا ششم</div></div></header>
+<main><section class="intro"><h1>آموزش هدفمند، تکلیف خلاق، سنجش دقیق</h1><p>فضای کاری آموزگار برای طراحی فعالیت‌های آموزشی و آزمون‌های کلاسی</p></section>
+<div class="tabs"><button class="tab active" data-tab="homework">تکلیف‌ساز</button><button class="tab" data-tab="exam">آزمون‌ساز</button><button class="tab" data-tab="about">راهنما و وضعیت</button></div>
+<section id="homework" class="panel"><h2>طراحی تکلیف آموزشی <span class="pill">نسخه آغازین</span></h2>
+<div class="grid">
+<div class="field"><label>پایه تحصیلی</label><select id="grade"><option>اول</option><option>دوم</option><option>سوم</option><option>چهارم</option><option>پنجم</option><option>ششم</option></select></div>
+<div class="field"><label>درس</label><select id="subject"><option>فارسی</option><option>ریاضی</option><option>علوم</option><option>مطالعات اجتماعی</option><option>قرآن</option><option>هدیه‌های آسمان</option></select></div>
+<div class="field"><label>سال تحصیلی</label><input id="year" value="۱۴۰۵-۱۴۰۶"></div>
+<div class="field"><label>شماره صفحه یا صفحات</label><input id="pages" placeholder="مثلاً ۱۲ تا ۱۵ یا ۱۲، ۱۸"></div>
+<div class="field"><label>تعداد فعالیت</label><input id="count" type="number" min="1" max="30" value="5"></div>
+<div class="field"><label>زمان پیشنهادی (دقیقه)</label><input id="duration" type="number" min="5" value="30"></div>
+<div class="field"><label>سطح دشواری</label><select id="level"><option>ترکیبی</option><option>آسان / نیازمند تقویت</option><option>متوسط / استاندارد</option><option>دشوار / پیشرفته</option></select></div>
+<div class="field"><label>شیوه انجام</label><select id="mode"><option>ترکیبی</option><option>کتبی</option><option>شفاهی</option><option>عملی و دست‌ورزی</option><option>گروهی</option></select></div>
+<div class="field"><label>پاسخ‌نامه</label><select id="answers"><option>همراه پاسخ‌نامه برای آموزگار</option><option>بدون پاسخ‌نامه</option></select></div>
+<div class="field wide"><label>توضیحات یا هدف آموزشی ویژه</label><textarea id="goal" placeholder="مثلاً تمرین جمع و تفریق با مثال‌های زندگی روزمره"></textarea></div>
+</div><div class="actions"><button class="primary" id="makeHomework">ساخت پیش‌نویس تکلیف</button><button class="secondary" onclick="window.print()">چاپ صفحه</button></div><div class="result" id="homeworkResult"></div><p class="note">این نسخه، پیش‌نویس نمونه و قابل ویرایش می‌سازد؛ برای تولید هوشمند مبتنی بر متن واقعی کتاب، اتصال امن به موتور هوش مصنوعی و بانک کتاب در مرحله بعد اضافه می‌شود.</p></section>
+<section id="exam" class="panel hidden"><h2>طراحی آزمون آنلاین</h2><div class="grid">
+<div class="field"><label>منبع آزمون</label><select id="source"><option>تکالیف ساخته‌شده امروز</option><option>صفحات انتخابی کتاب درسی</option><option>محتوای دلخواه آموزگار</option><option>آزمون ترکیبی</option></select></div>
+<div class="field"><label>پایه</label><select id="egrade"><option>اول</option><option>دوم</option><option>سوم</option><option>چهارم</option><option>پنجم</option><option>ششم</option></select></div>
+<div class="field"><label>تعداد سؤال</label><input id="qcount" type="number" min="1" max="40" value="5"></div>
+<div class="field"><label>نوع سؤال</label><select id="qtype"><option>ترکیبی</option><option>چندگزینه‌ای</option><option>تشریحی</option><option>صحیح / غلط</option><option>جای خالی</option><option>وصل‌کردنی</option></select></div>
+<div class="field"><label>تعداد گزینه‌ها (تستی)</label><select id="options"><option>۲</option><option>۳</option><option selected>۴</option></select></div>
+<div class="field"><label>سطح دشواری</label><select id="elevel"><option>ترکیبی</option><option>آسان</option><option>متوسط</option><option>دشوار</option></select></div>
+<div class="field"><label>مدت آزمون (دقیقه، اختیاری)</label><input id="etime" type="number" min="1" placeholder="بدون محدودیت"></div>
+<div class="field"><label>نام و نام خانوادگی دانش‌آموز</label><input id="student" placeholder="نام دانش‌آموز"></div>
+<div class="field"><label>کلاس و تاریخ</label><input id="classdate" placeholder="مثلاً سوم الف - ۱۴۰۵/۰۹/۲۰"></div>
+<div class="field wide"><label>موضوع یا صفحات / توضیح محتوا</label><textarea id="examtopic" placeholder="موضوع آزمون یا شماره صفحات را بنویسید"></textarea></div>
+</div><div class="actions"><button class="primary" id="makeExam">ساخت نمونه آزمون</button></div><div class="result" id="examResult"></div><p class="note">اجرای آزمون برای دانش‌آموز، تصحیح خودکار، تصحیح تشریحی با هوش مصنوعی و پنل نتایج در مراحل بعدی به سرویس امن سمت سرور متصل خواهند شد.</p></section>
+<section id="about" class="panel hidden"><h2>درباره دبستان‌یار</h2><p>هدف این پروژه ساخت یک ابزار فارسی و راست‌چین برای آموزگاران پایه اول تا ششم ابتدایی است.</p><ul><li>طراحی تکالیف چندسطحی و خلاق</li><li>بانک کتاب‌ها و منابع آموزشی قابل به‌روزرسانی</li><li>آزمون‌ساز آنلاین با کلید و بارم‌بندی</li><li>گزارش عملکرد دانش‌آموزان با رعایت حریم خصوصی</li><li>خروجی چاپی و توسعه‌پذیری برای موبایل و رایانه</li></ul><p><b>وضعیت فعلی:</b> پوسته اولیه و فرم‌های پایه آماده‌سازی شده‌اند. هنوز به هوش مصنوعی، پایگاه داده یا انتشار عمومی متصل نیست.</p></section>
+</main><footer>دبستان‌یار · پروژه متن‌باز آموزشی · نسخه آغازین</footer>
+<script>
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');['homework','exam','about'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.tab));}));
+const $=id=>document.getElementById(id);
+$('makeHomework').onclick=()=>{let n=Math.max(1,Math.min(30,Number($('count').value)||5));let lines=[`پیش‌نویس تکلیف پایه ${$('grade').value} - درس ${$('subject').value}`,`سال تحصیلی: ${$('year').value} | صفحات: ${$('pages').value||'تعیین نشده'}`,`سطح: ${$('level').value} | شیوه: ${$('mode').value} | زمان: ${$('duration').value} دقیقه`,'',...Array.from({length:n},(_,i)=>`${i+1}. یک فعالیت آموزشی مرتبط با مبحث انتخاب‌شده طراحی و پاسخ خود را در دفتر یا به شکل فعالیت عملی ارائه کن.`),'',`هدف یا توضیح آموزگار: ${$('goal').value||'—'}`,$('answers').value];let r=$('homeworkResult');r.textContent=lines.join('\n');r.style.display='block';};
+$('makeExam').onclick=()=>{let n=Math.max(1,Math.min(40,Number($('qcount').value)||5));let text=[`نمونه آزمون پایه ${$('egrade').value}`,`منبع: ${$('source').value} | نوع: ${$('qtype').value} | دشواری: ${$('elevel').value}`,`دانش‌آموز: ${$('student').value||'................'} | کلاس/تاریخ: ${$('classdate').value||'................'}`,`زمان: ${$('etime').value?$('etime').value+' دقیقه':'بدون محدودیت'}`,`موضوع: ${$('examtopic').value||'تعیین نشده'}`,''];for(let i=1;i<=n;i++)text.push(`${i}. پرسش شماره ${i}: پاسخ مناسب را درباره موضوع انتخاب‌شده بنویسید.\n   پاسخ: ................................................`);text.push('','کلید پاسخ و بارم‌بندی باید پس از تعیین محتوای واقعی سؤال‌ها توسط آموزگار تکمیل شود.');let r=$('examResult');r.textContent=text.join('\n');r.style.display='block';};
+</script></body></html>
