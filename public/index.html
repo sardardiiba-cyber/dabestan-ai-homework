@@ -200,7 +200,7 @@ $('makeHomeworkAI')?.addEventListener('click',async()=>{
  if(!levels.length||!kinds.length){alert('یک سطح و یک نوع فعالیت انتخاب کن.');return;}
  const btn=$('makeHomeworkAI');btn.disabled=true;btn.textContent='هوش مصنوعی در حال طراحی...';$('aiStatus').textContent='در حال ارسال متن درس و تنظیمات برای تولید تکلیف...';
  try{
-  const result=await callDabestanAI('homework',{grade:val('grade'),subject:val('subject'),year:val('year'),book:val('book'),pages:val('pages'),count:val('count'),duration:val('duration'),mode:val('mode'),parents:val('parents'),materials:val('materials'),format:val('format'),answers:val('answers'),lesson:val('lesson'),goal:val('goal'),levels:levels.join('، '),kinds:kinds.join('، ')});
+  const result=await callDabestanAI('homework',{grade:val('grade'),subject:val('subject'),year:val('year'),book:val('book'),pages:val('pages'),count:val('count'),duration:val('duration'),mode:val('mode'),parents:val('parents'),materials:val('materials'),format:val('format'),answers:val('answers'),lesson:val('lesson'),topic:(val('book').trim()||('درس '+val('subject')+' پایه '+val('grade')))+(val('pages').trim()?'، صفحات '+val('pages').trim():''),goal:val('goal'),levels:levels.join('، '),kinds:kinds.join('، ')});
   $('homeworkText').value=result.text;$('homeworkResult').style.display='block';$('aiStatus').textContent='تکلیف با هوش مصنوعی تولید شد. پیش از ارائه، محتوای آموزشی را بازبینی کن.';
  }catch(e){$('aiStatus').textContent='تولید هوشمند انجام نشد: '+e.message;}
  finally{btn.disabled=false;btn.textContent='تولید تکلیف با هوش مصنوعی';}
